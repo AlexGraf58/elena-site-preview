@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Елена Охлопкова — практикующий психолог, г. Омск (Вариант 1: Тёплая классика)</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --bg-soft: #f2ebe1;
+      --card: #fffdf9;
+      --ink: #2c241e;
+      --muted: #6b5e54;
+      --line: #e4d8ca;
+      --terra: #b5634b;
+      --terra-dark: #944d38;
+      --sage: #5c7160;
+      --sage-soft: #eaf0eb;
+      --warn-bg: #fdf2e6;
+      --warn-ink: #7a4b1f;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 12px 32px rgba(44, 36, 30, 0.06);
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--terra-dark); }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Превью-бар сравнения прототипов */
+    .preview-bar {
+      background: #2c241e;
+      color: #f6efe6;
+      font-size: 12px;
+      padding: 8px 0;
+    }
+    .preview-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preview-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preview-links a {
+      color: #f6efe6;
+      text-decoration: none;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      font-size: 12px;
+    }
+    .preview-links a.active {
+      background: var(--terra);
+      border-color: var(--terra);
+      font-weight: 600;
+    }
+
+    /* Шапка */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand strong { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    nav.top-nav { display: none; gap: 18px; font-size: 14px; }
+    nav.top-nav a { color: var(--ink); text-decoration: none; }
+    nav.top-nav a:hover { color: var(--terra); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--terra); color: #fff; }
+    .btn-primary:hover { background: var(--terra-dark); }
+    .btn-secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sm { padding: 9px 14px; font-size: 13px; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Hero */
+    .hero { padding: 28px 0 40px; }
+    .hero-grid { display: grid; gap: 28px; align-items: center; }
+    .eyebrow {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { font-family: var(--serif); margin: 0 0 12px; line-height: 1.22; }
+    h1 { font-size: clamp(30px, 6.2vw, 48px); font-weight: 700; }
+    h2 { font-size: clamp(25px, 4.5vw, 36px); }
+    h3 { font-size: 20px; }
+    .hero-lead { color: var(--muted); font-size: 17px; margin: 0 0 22px; max-width: 560px; }
+    .cta-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .trust-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .trust-item strong { display: block; font-size: 15px; color: var(--ink); }
+    .trust-item span { color: var(--muted); }
+
+    .portrait-wrap { position: relative; max-width: 420px; margin: 0 auto; width: 100%; }
+    .portrait-arch {
+      border-radius: 210px 210px 26px 26px;
+      overflow: hidden;
+      border: 6px solid var(--card);
+      box-shadow: var(--shadow);
+      background: var(--bg-soft);
+      aspect-ratio: 1 / 1;
+    }
+    .portrait-arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .watermark-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px dashed #d6a473;
+      color: var(--warn-ink);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .clarify-tag {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #e7c8a5;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 12px;
+      font-family: var(--sans);
+      font-weight: 500;
+      vertical-align: middle;
+    }
+
+    /* Секции */
+    section.block { padding: 48px 0; }
+    section.block.alt { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 24px; max-width: 680px; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* Карточки */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(44, 36, 30, 0.03);
+    }
+    .about-grid { display: grid; gap: 18px; }
+    .edu-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .edu-list li {
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      border-left: 3px solid var(--sage);
+    }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Фильтр проблем */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+      font-weight: 600;
+    }
+    .problems-grid { display: grid; gap: 14px; }
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.15s ease;
+    }
+    .problem-card.open { border-color: var(--terra); }
+    .problem-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .problem-cat { font-size: 12px; color: var(--sage); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .problem-card p.desc { margin: 6px 0 12px; color: var(--muted); font-size: 14px; }
+    .method-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-size: 14px;
+    }
+    .problem-card.open .method-panel { display: block; }
+    .method-panel ol { margin: 8px 0 12px; padding-left: 18px; }
+    .method-panel li { margin-bottom: 5px; }
+    .method-source { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+    /* Форматы записи */
+    .format-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .tab-btn.active { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(44,36,30,0.08); }
+    .format-panel { display: none; }
+    .format-panel.active { display: block; }
+
+    .booking-grid { display: grid; gap: 18px; }
+    .option-group { margin-bottom: 16px; }
+    .option-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg-btn {
+      flex: 1 1 140px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+    .seg-btn strong { display: block; font-size: 14px; }
+    .seg-btn small { color: var(--muted); font-size: 12px; }
+    .seg-btn.active { border-color: var(--terra); background: #fdf5f2; }
+
+    .tariff-list { display: grid; gap: 8px; }
+    .tariff-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      font-family: var(--sans);
+      text-align: left;
+      width: 100%;
+    }
+    .tariff-item.active { border-color: var(--terra); background: #fdf5f2; }
+    .tariff-item .price { font-weight: 700; white-space: nowrap; color: var(--terra-dark); }
+    .tariff-item small { display: block; color: var(--muted); font-size: 12px; }
+
+    .calendar-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .day-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 12px;
+      text-align: center;
+    }
+    .day-btn strong { display: block; font-size: 14px; }
+    .day-btn.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 9px 6px;
+      font-size: 13px;
+      font-family: var(--sans);
+      cursor: pointer;
+    }
+    .slot-btn.active { background: var(--terra); color: #fff; border-color: var(--terra); font-weight: 600; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: var(--sans);
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .safe-note {
+      background: var(--sage-soft);
+      border-left: 3px solid var(--sage);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .summary-row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; font-weight: 700; }
+
+    .consent-box {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .consent-line { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+    .consent-line input { margin-top: 4px; flex: 0 0 auto; width: 17px; height: 17px; accent-color: var(--sage); }
+
+    .disclaimer-inline {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Статьи и МК */
+    .articles-grid { display: grid; gap: 14px; }
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .article-meta { font-size: 12px; color: var(--sage); font-weight: 600; }
+    .article-card a { font-weight: 600; text-decoration: none; margin-top: auto; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      background: transparent;
+      border: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-q .sign { color: var(--terra); font-size: 20px; line-height: 1; }
+    .faq-a { display: none; padding: 0 16px 16px; font-size: 14px; color: var(--muted); }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Футер */
+    footer {
+      background: #2c241e;
+      color: #ede4d8;
+      padding: 36px 0 92px;
+      font-size: 13px;
+    }
+    footer a { color: #f0beaa; }
+    .footer-grid { display: grid; gap: 20px; }
+    .footer-legal {
+      border-top: 1px solid rgba(255,255,255,0.16);
+      margin-top: 22px;
+      padding-top: 16px;
+      color: #d6c9ba;
+      font-size: 12px;
+    }
+
+    /* Чат-помощник */
+    .chat-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      background: var(--sage);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(44,36,30,0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      width: min(360px, calc(100vw - 32px));
+      max-height: 70vh;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 46px rgba(44,36,30,0.22);
+      z-index: 65;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-head {
+      background: var(--sage);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .chat-head button {
+      background: transparent;
+      border: 0;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .chat-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      background: var(--bg);
+      font-size: 13px;
+    }
+    .msg { padding: 9px 11px; border-radius: 12px; max-width: 92%; line-height: 1.45; }
+    .msg.bot { background: var(--card); border: 1px solid var(--line); justify-self: start; }
+    .msg.user { background: var(--terra); color: #fff; justify-self: end; }
+    .msg.crisis { background: #fbeae6; border: 1px solid #d47c67; color: #5f2418; }
+    .chat-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--card);
+      border-top: 1px solid var(--line);
+    }
+    .chat-quick button {
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px 12px;
+      background: var(--card);
+    }
+    .chat-input-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+
+    /* Демо-уведомление */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c241e;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      max-width: min(440px, calc(100% - 32px));
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 720px) {
+      .cta-row { flex-direction: row; flex-wrap: wrap; }
+      .problems-grid { grid-template-columns: repeat(2, 1fr); }
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .trust-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 920px) {
+      nav.top-nav { display: flex; }
+      .hero { padding: 48px 0 60px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .booking-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+      .articles-grid { grid-template-columns: repeat(3, 1fr); }
+      .problems-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div id="preview-nav-bar" style="position:relative;z-index:9999;background:#222321;color:#f6f3ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:13px;line-height:1.2;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+  <a href="./index.html" style="color:#f6f3ee;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">← Все 3 варианта</a>
+  <span style="opacity:0.78;font-size:12px;text-align:right;">Демо-макет · Вариант 1: Классика</span>
+</div>
+  <div class="preview-bar">
+    <div class="container">
+      <span>Демо-прототип сайта · без отправки реальных заявок и платежей</span>
+      <div class="preview-links">
+        <a href="variant_1.html" class="active">Вариант 1: Классика</a>
+        <a href="variant_2.html">Вариант 2: Минимализм</a>
+        <a href="variant_3.html">Вариант 3: Редакционный</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <strong>Елена Охлопкова</strong>
+        <span>Практикующий психолог · Омск и онлайн</span>
+      </a>
+      <nav class="top-nav">
+        <a href="#about">Обо мне</a>
+        <a href="#problems">Запросы и методики</a>
+        <a href="#formats">Запись и заочный разбор</a>
+        <a href="#articles">Статьи</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#formats" class="btn btn-primary btn-sm" onclick="switchFormat('live')">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Очно в Омске и онлайн · немедицинское консультирование</span>
+          <h1>«Ваши проблемы — это не Вы. Всё решаемо.»</h1>
+          <p class="hero-lead">
+            Бережное и структурное психологическое консультирование для тех, кто устал от «пережёвывания» мыслей,
+            выгорания и внутреннего критика. Без эзотерики, воды и громких обещаний — с понятными инструментами.
+          </p>
+          <div class="cta-row">
+            <a href="#formats" class="btn btn-primary" onclick="switchFormat('live')">Записаться на консультацию</a>
+            <a href="#formats" class="btn btn-secondary" onclick="switchFormat('async')">Заочный разбор с методикой</a>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong>B17 «Клуб-100»</strong>
+              <span>117 обращений · 21 отзыв</span>
+            </div>
+            <div class="trust-item">
+              <strong>~11,4K в ВК · 540 Дзен</strong>
+              <span>верифиц. ВК · «Психология. Практикум.»</span>
+            </div>
+            <div class="trust-item">
+              <strong>2–3 клиента в день</strong>
+              <span>второй год практики (&gt;100 сессий)</span>
+            </div>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <div class="portrait-arch">
+            <img src="./user_1275938_900.jpg" alt="Елена Охлопкова, практикующий психолог в г. Омске" />
+          </div>
+          <div class="watermark-note">
+            <strong>Пометка для превью:</strong> на этом файле из папки есть водяные знаки <code>b17.ru</code>. Чистый оригинал без водяного знака уже найден в ВК (<code>photo736950133_457241873</code>, + ещё 14 чистых фото) — заменить перед публикацией.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Обо мне и подходе</h2>
+          <p>Охлопкова Елена Анатольевна, г. Омск. Не просто «поговорить», а спокойно разобрать ситуацию и подобрать работающие шаги.</p>
+        </div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>Опыт и позиция</h3>
+            <p style="margin-top:0;color:var(--muted);">
+              Сочетаю эмпатию и чёткую структуру. Имею опыт интеграции психологии в бизнес-процессы:
+              работаю на полставки в крупной торговой организации (профориентация, управление персоналом и профилактика выгорания сотрудников).
+            </p>
+            <p style="color:var(--muted);">
+              Принципиально не беру больше <strong>2–3 клиентов в день</strong> и оставляю выходные, чтобы сохранять внимательность и устойчивость в работе.
+            </p>
+            <div class="pill-list">
+              <span class="pill">Нарративная практика</span>
+              <span class="pill">Краткосрочное консультирование</span>
+              <span class="pill">Психоанализ</span>
+              <span class="pill">Транзактный анализ</span>
+              <span class="pill">Гештальт</span>
+              <span class="pill">КПТ</span>
+              <span class="pill">Коучинг</span>
+            </div>
+            <p style="margin:14px 0 0;font-size:13px;color:var(--muted);">
+              Стаж частного консультирования: <strong>второй год</strong> (&gt;100 консультаций по ВК).<br />
+              Книга: <em>«Психология для всех. Просто о сложном.»</em> <span class="clarify-tag">[Уточнить доступ]</span><br />
+              СМИ (подборка Дзена + поиск): Lenta.ru, Мир 24, Рамблер, Халва Медиа, Выберу.ру, МК в Ленобласти, Alfa Health, ICM Institute, 12 канал (Омск) <span class="clarify-tag">[Проверить ссылки и логотипы]</span><br />
+              Возрастные группы (18+ / пары / подростки): <span class="clarify-tag">[Уточнить у психолога]</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Образование и подготовка (6 сканов B17 + ВК)</h3>
+            <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">
+              По сканам B17: <strong>2 763 ч.</strong> обучения + <strong>65 ч.</strong> супервизии = <strong>2 828 ч.</strong> (в постах также упоминаются «2 000 ч.» и «5 000+ ч.» — <span class="clarify-tag">[Сверить ФИС ФРДО]</span>). Личная терапия: 50+ ч. (B17) / &gt;100 ч. (ВК).
+            </p>
+            <ul class="edu-list">
+              <li><strong>АНО «НИИДПО», 2025 (1 840 ч., диплом с отличием)</strong> — «Практическая психология с дополнительной специализацией…» + сертификат о соответствии профстандарту «Психолог в социальной сфере» (ВК)</li>
+              <li><strong>АНПОО «Профессиональный стандарт», Саратов, 30.06.2025</strong> — диплом о профессиональной переподготовке «Доктор психологии — Doctor of Psychology» (<em>часы на бланке не указаны</em>) + добровольный сертификат СДС «Профессионал» (ГОСТы, до 01.07.2028)</li>
+              <li><strong>АНО ДПО «НАДПО», 2025 (600 ч.)</strong> — «Нарративный подход в практике психолога»</li>
+              <li><strong>АНО ДПО «НАДПО», 2025 (215 ч.)</strong> — «Психоанализ как метод работы психолога»</li>
+              <li><strong>АНО «НИИДПО», 2024 (108 ч.)</strong> — краткосрочная работа при тревожных и подавленных состояниях</li>
+              <li><strong>ОППЛ, 2025 (65 ч.)</strong> — групповая супервизия (Салагор В. Г.)</li>
+              <li><strong>Высшее образование (ВК):</strong> ОИ (ф) РЭУ им. Г. В. Плеханова (2003, экономика); МИЭП (2007, юриспруденция)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="problems">
+      <div class="container">
+        <div class="section-head">
+          <h2>С какими запросами работаю — и как именно</h2>
+          <p>Темы собраны из реальных публикаций Елены на B17 и во ВКонтакте. Нажмите на карточку, чтобы увидеть тезисную методику.</p>
+        </div>
+        <div class="filter-row" id="problemFilters"></div>
+        <div class="problems-grid" id="problemsGrid"></div>
+      </div>
+    </section>
+
+    <section class="block alt" id="formats">
+      <div class="container">
+        <div class="section-head">
+          <h2>Два формата обращения</h2>
+          <p>Можно записаться на живую консультацию (онлайн или очно в Омске) либо начать бережно — с заочного письменного разбора и готовой методики.</p>
+        </div>
+
+        <div class="format-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-format="live" onclick="switchFormat('live')">
+            1. Живая консультация<br /><small style="font-weight:400;">Онлайн / очно Омск · слоты</small>
+          </button>
+          <button type="button" class="tab-btn" data-format="async" onclick="switchFormat('async')">
+            2. Заочный разбор<br /><small style="font-weight:400;">Анкета → методика без созвона</small>
+          </button>
+        </div>
+
+        <!-- Вкладка 1: Живая консультация -->
+        <div class="format-panel active" id="panel-live">
+          <div class="booking-grid">
+            <div class="card">
+              <div class="option-group">
+                <span class="option-label">Формат встречи</span>
+                <div class="seg-row" id="modeButtons">
+                  <button type="button" class="seg-btn active" data-mode="online" onclick="selectMode('online')">
+                    <strong>Онлайн</strong>
+                    <small>Видео или текст · из любого города</small>
+                  </button>
+                  <button type="button" class="seg-btn" data-mode="offline" onclick="selectMode('offline')">
+                    <strong>Очно, г. Омск</strong>
+                    <small>Адрес/район <span class="clarify-tag">[Уточнить]</span></small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="option-group">
+                <span class="option-label">Разовая встреча или пакет (цены по B17 — подтвердить)</span>
+                <div class="tariff-list" id="tariffList"></div>
+              </div>
+
+              <div class="option-group">
+                <span class="option-label">Дата и слот (демо-календарь · не более 2–3 встреч/день)</span>
+                <div class="calendar-days" id="calendarDays"></div>
+                <div class="slot-grid" id="slotGrid"></div>
+                <div class="field-hint">Указано омское время (UTC+6) · в скобках ориентир по Москве (МСК = Омск − 3 ч). Актуальный график: <span class="clarify-tag">[Уточнить у психолога]</span></div>
+              </div>
+            </div>
+
+            <form class="card" id="liveForm" onsubmit="submitLive(event)">
+              <h3>Оформление заявки (демо)</h3>
+              <div class="summary-box" id="liveSummary"></div>
+
+              <div class="field">
+                <label for="liveTopic">Тема обращения</label>
+                <select id="liveTopic"></select>
+              </div>
+              <div class="field">
+                <label for="liveName">Как к вам обращаться *</label>
+                <input id="liveName" type="text" required placeholder="Имя или псевдоним" />
+              </div>
+              <div class="field">
+                <label for="liveContact">Удобный контакт (Telegram / ВК / телефон / email) *</label>
+                <input id="liveContact" type="text" required placeholder="Например, @username или +7..." />
+              </div>
+
+              <div class="consent-box">
+                <label class="consent-line">
+                  <input type="checkbox" id="liveConsentPd" />
+                  <span>Даю согласие на обработку персональных данных для записи и связи со мной (152-ФЗ). Политика и оферта — <span class="clarify-tag">[ссылки перед запуском]</span>.</span>
+                </label>
+                <label class="consent-line">
+                  <input type="checkbox" id="liveConsentNews" />
+                  <span>(Необязательно) Хочу получать анонсы статей и мастер-классов.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="liveSubmitBtn" style="width:100%;" disabled>
+                Перейти к демо-оплате и записи
+              </button>
+              <div class="disclaimer-inline">
+                Психологическое консультирование не является медицинской услугой, не заменяет приём врача и постановку диагноза. При остром кризисе звоните <strong>112</strong>.
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Вкладка 2: Заочный разбор -->
+        <div class="format-panel" id="panel-async">
+          <div class="booking-grid">
+            <form class="card" id="asyncForm" onsubmit="submitAsync(event)">
+              <h3>Анкета для заочного разбора</h3>
+              <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
+                Подойдёт, если нет возможности созвониться, некомфортен видеоформат или хотите начать с письменной структуры. Вы описываете ситуацию — получаете персональную методику проработки.
+              </p>
+              <div class="safe-note">
+                <strong>Безопасность (152-ФЗ):</strong> пожалуйста, <u>не указывайте</u> в анкете паспортные данные, медицинские диагнозы, полные ФИО и контакты третьих лиц. В рабочем сайте анкета первично хранится на сервере в РФ.
+              </div>
+
+              <div class="field">
+                <label for="asyncTopic">Близкая тема запроса</label>
+                <select id="asyncTopic"></select>
+              </div>
+              <div class="field">
+                <label for="asyncSituation">Опишите ситуацию своими словами *</label>
+                <textarea id="asyncSituation" required placeholder="Что сейчас происходит, как давно это длится и какой результат вы хотите получить от разбора?"></textarea>
+              </div>
+              <div class="field">
+                <label for="asyncDelivery">Удобный формат получения методики</label>
+                <select id="asyncDelivery">
+                  <option value="PDF-документ (письменно)">PDF-документ / структурированный текст</option>
+                  <option value="Текст + короткое аудио">Текст + голосовое пояснение</option>
+                  <option value="Уточнить при подтверждении">Уточню с психологом</option>
+                </select>
+                <div class="field-hint">Окончательные форматы и срок ответа: <span class="clarify-tag">[Уточнить у психолога]</span></div>
+              </div>
+              <div class="field">
+                <label for="asyncName">Имя или псевдоним *</label>
+                <input id="asyncName" type="text" required placeholder="Как к вам обращаться" />
+              </div>
+              <div class="field">
+                <label for="asyncContact">Контакт для доставки (Email / ВК / Telegram) *</label>
+                <input id="asyncContact" type="text" required placeholder="Куда прислать готовую методику" />
+              </div>
+
+              <div class="consent-box">
+                <label class="consent-line">
+                  <input type="checkbox" id="asyncConsentPd" />
+                  <span>Даю согласие на обработку данных, добровольно указанных в анкете, для подготовки заочного разбора (152-ФЗ).</span>
+                </label>
+                <label class="consent-line">
+                  <input type="checkbox" id="asyncConsentNews" />
+                  <span>(Необязательно) Согласен(на) получать полезные материалы и анонсы.</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-sage" id="asyncSubmitBtn" style="width:100%;" disabled>
+                Предпросмотр заказа и демо-оплата
+              </button>
+            </form>
+
+            <div class="card">
+              <h3>Предпросмотр оплаты и доставки</h3>
+              <div class="summary-box" id="asyncPreview"></div>
+              <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--muted);display:grid;gap:6px;">
+                <li><strong>Чек и законность:</strong> онлайн-оплата (ЮKassa / Robokassa / Prodamus / Т-Касса) с авточеком НПД или по 54-ФЗ. Юрстатус: <span class="clarify-tag">[Уточнить: НПД / ИП]</span>.</li>
+                <li><strong>Что входит в методику:</strong> разбор контекста + пошаговые упражнения и речевые/когнитивные опоры под ваш запрос.</li>
+                <li><strong>Границы формата:</strong> заочный разбор носит консультационно-информационный характер и не заменяет очную/онлайн-сессию или медпомощь.</li>
+              </ul>
+              <div class="disclaimer-inline">
+                При остром кризисе или угрозе жизни не используйте асинхронную анкету — обратитесь в службу спасения <strong>112</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="articles">
+      <div class="container">
+        <div class="section-head">
+          <h2>Избранные статьи и групповые встречи</h2>
+          <p>Реальные публикации на B17 и во ВКонтакте (типографика заголовков адаптирована для чтения на сайте).</p>
+        </div>
+        <div class="articles-grid">
+          <article class="article-card">
+            <span class="article-meta">Дзен · Топ-1 (448 просм.)</span>
+            <h3>Теория жизнестойкости С. Мадди</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">Самая читаемая статья канала «Психология. Практикум.» — о внутренних опорах в переменах.</p>
+            <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener">Открыть в Дзене →</a>
+          </article>
+          <article class="article-card">
+            <span class="article-meta">Дзен · Топ-3 (394 просм.)</span>
+            <h3>Подмена понятий — как противостоять манипуляциям</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">О распознавании речевых уловок и возвращении спокойной позиции в разговоре.</p>
+            <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener">Открыть в Дзене →</a>
+          </article>
+          <article class="article-card">
+            <span class="article-meta">B17 · Тревога и мысли</span>
+            <h3>Руминация: почему мозг застревает на «пережёвывании» и как это остановить</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">О разнице между анализом и замкнутым кругом мыслей после сложных разговоров.</p>
+            <a href="https://www.b17.ru/article/922848/" target="_blank" rel="noopener">Открыть на B17 →</a>
+          </article>
+          <article class="article-card">
+            <span class="article-meta">B17 · Конфликты</span>
+            <h3>Конфликты — что конкретно сказать: готовые формулировки</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">Третья часть серии о том, как обозначать границы без разрушения контакта.</p>
+            <a href="https://www.b17.ru/article/1003979/" target="_blank" rel="noopener">Открыть на B17 →</a>
+          </article>
+          <article class="article-card" style="background:var(--bg-soft);">
+            <span class="article-meta">Онлайн-курс · ВК</span>
+            <h3>Онлайн-курс «Прости и отпусти»</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">10 модулей (текст, видео, аудио, чек-листы, тесты). По посту ВК: 6 000 ₽ / 4 000 ₽ по предзаявке + −10% на сессии. <span class="clarify-tag">[Уточнить новый поток]</span></p>
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="notifyDemo('Предзапись на курс (демо)', 'course_waitlist')">Узнать о новом потоке</button>
+          </article>
+          <article class="article-card" style="background:var(--bg-soft);">
+            <span class="article-meta">Очный МК · г. Омск, ул. Валиханова, 4/38</span>
+            <h3>Мастер-класс по эффективному целеполаганию</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">6 п.: 1) желания и бессознательное; 2) ценности и блоки; 3) упр. «Ключ к бессознательному»; 4) формулировка цели; 5) упр. «Что мне мешает?»; 6) рекомендации. Цена: <span class="clarify-tag">[Уточнить]</span>. Корп. МК: 15 000 ₽.</p>
+            <button type="button" class="btn btn-secondary btn-sm" style="margin-top:auto;" onclick="notifyDemo('Лист ожидания МК (демо)', 'masterclass_waitlist')">Записаться в лист ожидания</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block alt" id="faq">
+      <div class="container" style="max-width:860px;">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+          <p>Честные ответы о границах консультирования, оплате, переносах и конфиденциальности.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--serif);font-size:18px;">Елена Охлопкова</strong>
+          <p style="color:#d6c9ba;margin:8px 0 0;">Практикующий психолог, г. Омск. Очно и онлайн.<br />Тел.: <a href="tel:+79136338533">+7 913 633-85-33</a> · Email: <a href="mailto:Elenaanatolyevnao@yandex.ru">Elenaanatolyevnao@yandex.ru</a><br />Площадка МК: ул. Валиханова, 4/38 (личный кабинет: <span class="clarify-tag">[Уточнить]</span>)</p>
+        </div>
+        <div>
+          <strong>Площадки</strong>
+          <p style="margin:8px 0 0;display:grid;gap:4px;">
+            <a href="https://www.b17.ru/ohlopkova_elena/" target="_blank" rel="noopener" onclick="track('social_click','b17')">B17.ru (21 отзыв, 104 публикации)</a>
+            <a href="https://vk.ru/elenaanatolyevnao" target="_blank" rel="noopener" onclick="track('social_click','vk')">ВКонтакте (~11,4–11,5K, верифицирован)</a>
+            <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener" onclick="track('social_click','dzen')">Дзен «Психология. Практикум.» (540 подп.)</a>
+          </p>
+        </div>
+        <div>
+          <strong>Документы и 152-ФЗ</strong>
+          <p style="margin:8px 0 0;color:#d6c9ba;display:grid;gap:4px;">
+            <span>ИНН: 550144639700 (из маркировки B17)</span>
+            <span>Статус (НПД/ИП) и РКН — <span class="clarify-tag">[Уточнить]</span></span>
+            <span>Политика ПДн · Согласие · Оферта — [до запуска]</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <strong>Дисклеймер:</strong> материалы сайта, консультации и заочный разбор носят характер <strong>немедицинского психологического консультирования и информационного сопровождения</strong>, не являются медицинской услугой, не предполагают постановку диагнозов и назначение лекарств. При остром кризисе или угрозе жизни обращайтесь в службу экстренной помощи <strong>112</strong>.
+        <br />Прототип создан для демонстрации концепции; все демо-уведомления имитируют отправку целей в Яндекс.Метрику без реального сбора персональных данных.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="chat-fab" onclick="toggleChat()" aria-label="Открыть чат-помощник">💬 Помощник</button>
+  <aside class="chat-drawer" id="chatDrawer" aria-label="Чат-помощник">
+    <div class="chat-head">
+      <strong>Помощник по записи (демо)</strong>
+      <button type="button" onclick="toggleChat()" aria-label="Закрыть">×</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">Здравствуйте! Я помогу выбрать формат (живая консультация или заочный разбор) и отвечу на частые вопросы. Это информационный помощник, не психотерапевтический чат.</div>
+    </div>
+    <div class="chat-quick">
+      <button type="button" onclick="chatQuick('choose')">Подобрать формат</button>
+      <button type="button" onclick="chatQuick('async')">О заочном разборе</button>
+      <button type="button" onclick="chatQuick('price')">Цены</button>
+      <button type="button" onclick="chatQuick('medical')">Вы ставите диагноз?</button>
+      <button type="button" onclick="chatQuick('crisis')">Острый кризис</button>
+    </div>
+    <form class="chat-input-row" onsubmit="chatSend(event)">
+      <input type="text" id="chatInput" placeholder="Задайте короткий вопрос…" />
+      <button type="submit" class="btn btn-primary btn-sm">→</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const PROBLEMS = [
+      {
+        id: 'burnout',
+        cat: 'Выгорание и перегрузка',
+        title: '«Всё успеваю, но ничему не рад»',
+        desc: 'Состояние «выжатого лимона», выполнение чужих ожиданий, трудность с правом на «нет» и отдых.',
+        steps: [
+          'Телесная проверка до планирования: «Как я чувствую себя физически прямо сейчас?»',
+          'Правило буферного времени: заполнять календарь на 70–80%, а не на 100%.',
+          'Ревизия задач «Важно / Срочно» и отделение своих целей от перфекционизма.'
+        ],
+        source: 'Статья B17 «Техника безопасности для тех, кто всё успевает…» (№ 984510)',
+        url: 'https://www.b17.ru/article/984510/'
+      },
+      {
+        id: 'rumination',
+        cat: 'Тревога и руминация',
+        title: 'Ночное «пережёвывание» разговоров',
+        desc: 'Мозг по кругу прокручивает сказанное, ищет ошибки и мешает уснуть.',
+        steps: [
+          'Разграничить продуктивный анализ (ведёт к шагу) и замкнутый круг руминации.',
+          'КПТ-остановка цикла: декатастрофизация («А потом что?»), замена «Почему?» на «Что?».',
+          'Телесное заземление и переключение физического контекста.'
+        ],
+        source: 'Статья B17 «Руминация: почему мозг застревает…» (№ 922848)',
+        url: 'https://www.b17.ru/article/922848/'
+      },
+      {
+        id: 'critic',
+        cat: 'Внутренний критик',
+        title: '«Сама себя съедаю» и не начинаю',
+        desc: 'Жёсткая самокритика, привычка быть удобной, страх тратить ресурс на себя.',
+        steps: [
+          'Не воевать с критиком и не заглушать его аффирмациями.',
+          'Отделить голос от себя (интроект): чьими словами и интонацией он звучит.',
+          'Найти его защитную функцию — от какого страха или боли он пытается уберечь.'
+        ],
+        source: 'Статья B17 «Ваш внутренний критик» (№ 1004745)',
+        url: 'https://www.b17.ru/article/1004745/'
+      },
+      {
+        id: 'conflicts',
+        cat: 'Конфликты и границы',
+        title: 'Как не проиграть в сложном разговоре',
+        desc: 'Споры с близкими или коллегами, замалчивание обид, «вежливая тишина».',
+        steps: [
+          'Физиологическая пауза (вдох 4 / выдох 6) и вопрос: «Чего я хочу от разговора?»',
+          '«Я-сообщение» (Т. Гордон) + активное слушание (К. Роджерс).',
+          'Разбор привычного стиля поведения по Томасу–Килманну и готовые формулы границ.'
+        ],
+        source: 'Статья B17 «Конфликты — что конкретно сказать» (№ 1003979)',
+        url: 'https://www.b17.ru/article/1003979/'
+      },
+      {
+        id: 'codep',
+        cat: 'Созависимость',
+        title: 'Растворение в партнёре и отношениях',
+        desc: 'Сложные сценарии близости, притяжение к тяжёлым отношениям, потеря своих опор.',
+        steps: [
+          'Разделить любовь и эмоциональное растворение в другом человеке.',
+          'Заметить роли треугольника Карпмана и повторяющиеся сценарии.',
+          'Постепенно возвращать фокус на свои потребности, чувства и личные границы.'
+        ],
+        source: 'Статья B17 «Созависимые отношения» (№ 1061856)',
+        url: 'https://www.b17.ru/article/1061856/'
+      },
+      {
+        id: 'meaning',
+        cat: 'Одиночество и смыслы',
+        title: 'Кризис возраста и внутренняя пустота',
+        desc: 'Когда внешне «всё нормально», но теряется опора, смысл и чувство живости.',
+        steps: [
+          'Отличить одиночество от социальной изоляции (с опорой на типологию Р. Вайса).',
+          'Легализовать реальные чувства вместо привычной «вежливой тишины».',
+          'Пошагово исследовать личные ценности и ориентиры нового этапа.'
+        ],
+        source: 'Статьи B17 «Одиночество…» (№ 1057882) и ВК «Ищем смыслы»',
+        url: 'https://vk.ru/@elenaanatolyevnao-ischem-smysly-ekzistencialnaya-psihologiya'
+      }
+    ];
+
+    const TARIFFS = {
+      online: [
+        { id: 'on60', title: 'Видео-консультация, 60 мин', sub: 'по данным B17 · подтвердить', price: 4000, label: '4 000 ₽' },
+        { id: 'on90', title: 'Видео-консультация, 90 мин', sub: 'по данным B17 · подтвердить', price: 5000, label: '5 000 ₽' },
+        { id: 'txt120', title: 'Текстовый формат онлайн, 120 мин', sub: 'на B17 два похожих тарифа — [Уточнить разницу]', price: 3500, label: '3 500 ₽' },
+        { id: 'pkg5', title: 'Пакет из 5 консультаций', sub: 'упомянут в отзыве на B17 (со скидкой)', price: null, label: '[Уточнить цену]' }
+      ],
+      offline: [
+        { id: 'off60', title: 'Очная консультация (Омск), 60 мин', sub: 'B17 — 5 000 ₽ · в старых постах ВК/Дзен 4 500 ₽ [Уточнить]', price: 5000, label: '5 000 ₽' },
+        { id: 'off90', title: 'Очная консультация (Омск), 90 мин', sub: 'по данным B17 · подтвердить', price: 6000, label: '6 000 ₽' },
+        { id: 'pair', title: 'Консультация для пары', sub: 'подтверждена отзывом #1292455 на B17', price: null, label: '[Уточнить цену]' },
+        { id: 'combo', title: 'Комбинированный формат (онлайн + очно)', sub: 'подтверждён отзывом на B17', price: null, label: 'от 4 000 ₽' },
+        { id: 'pkg5', title: 'Пакет из 5 консультаций', sub: 'подтверждён отзывом #1330017 (со скидкой)', price: null, label: '[Уточнить цену]' }
+      ]
+    };
+
+    const DAYS = [
+      { key: 'Пн', date: 'Демо-день 1', slots: ['11:00 (08:00 МСК)', '15:00 (12:00 МСК)', '19:00 (16:00 МСК)'] },
+      { key: 'Ср', date: 'Демо-день 2', slots: ['10:00 (07:00 МСК)', '14:00 (11:00 МСК)', '18:30 (15:30 МСК)'] },
+      { key: 'Пт', date: 'Демо-день 3', slots: ['12:00 (09:00 МСК)', '16:00 (13:00 МСК)'] },
+      { key: 'Сб', date: 'Демо-день 4', slots: ['11:30 (08:30 МСК)', '14:30 (11:30 МСК)'] }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Чем психологическое консультирование отличается от медицинского лечения?',
+        a: 'Я работаю в формате немедицинского психологического консультирования и сопровождения: помогаю с состояниями, мыслями, границами и жизненными задачами. Я не ставлю медицинских диагнозов и не назначаю препараты. При клинических симптомах важно параллельно обращаться к врачу.'
+      },
+      {
+        q: 'Чем заочный разбор отличается от текстовой консультации 120 мин?',
+        a: 'Текстовая консультация (по B17 — 120 мин за 3 500 ₽) проходит синхронно в переписке. Заочный разбор — асинхронный формат: вы заполняете анкету в удобное время без созвона и получаете готовую структурированную методику. Цена, объём и срок доставки: [Уточнить у психолога].'
+      },
+      {
+        q: 'Как проходит оплата и выдаётся ли чек?',
+        a: 'В рабочем варианте сайта оплата подключается через российский платёжный шлюз (ЮKassa / Robokassa / Prodamus / Т-Касса) с автоматическим формированием чека (НПД или 54-ФЗ). В текущем прототипе реальные платежи отключены.'
+      },
+      {
+        q: 'Какие правила переноса и отмены консультации?',
+        a: 'Точные правила отмены, переноса и возврата предоплаты будут закреплены в публичной оферте перед запуском: [Уточнить у психолога — например, бесплатный перенос за 24 ч].'
+      },
+      {
+        q: 'Как защищена анкета заочного разбора (152-ФЗ)?',
+        a: 'Мы не запрашиваем паспортные данные, диагнозы и ФИО третьих лиц. В боевой версии все формы первично сохраняются на сервере в РФ, с отдельным согласием на обработку ПДн и поданным уведомлением в РКН.'
+      },
+      {
+        q: 'Что делать, если сейчас острый кризис?',
+        a: 'Онлайн-запись и заочный разбор не предназначены для экстренных ситуаций. Пожалуйста, сразу обратитесь в единую службу экстренной помощи 112 или на круглосуточные государственные телефоны доверия.'
+      }
+    ];
+
+    const state = {
+      filter: 'all',
+      mode: 'online',
+      tariffId: 'on60',
+      dayIdx: 0,
+      slotIdx: 0
+    };
+
+    function track(goal, detail) {
+      console.log('[Метрика демо]', goal, detail || {});
+    }
+
+    function notifyDemo(text, goal) {
+      if (goal) track(goal, { text });
+      const el = document.getElementById('toast');
+      el.innerHTML = `${text}<br><span style="opacity:.78;font-size:11px;">Демо-событие Яндекс.Метрики: ${goal || 'ui_action'}</span>`;
+      el.classList.add('show');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById('problemFilters');
+      const items = [{ id: 'all', cat: 'Все запросы' }, ...PROBLEMS.map(p => ({ id: p.id, cat: p.cat }))];
+      wrap.innerHTML = items.map(i =>
+        `<button type="button" class="chip ${state.filter === i.id ? 'active' : ''}" onclick="setFilter('${i.id}')">${i.cat}</button>`
+      ).join('');
+    }
+
+    function setFilter(id) {
+      state.filter = id;
+      renderFilters();
+      renderProblems();
+      track('problem_filter_select', { topic: id });
+    }
+
+    function renderProblems() {
+      const grid = document.getElementById('problemsGrid');
+      const list = state.filter === 'all' ? PROBLEMS : PROBLEMS.filter(p => p.id === state.filter);
+      grid.innerHTML = list.map((p, idx) => `
+        <article class="problem-card ${idx === 0 && state.filter !== 'all' ? 'open' : ''}" id="pcard-${p.id}">
+          <div class="problem-card-top">
+            <div>
+              <div class="problem-cat">${p.cat}</div>
+              <h3 style="margin:4px 0 0;">${p.title}</h3>
+            </div>
+          </div>
+          <p class="desc">${p.desc}</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleMethod('${p.id}')">Тезисная методика ↓</button>
+          <div class="method-panel">
+            <ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <div class="method-source">${p.source} · <a href="${p.url}" target="_blank" rel="noopener">источник</a></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="prefillTopic('${p.cat}','live')">На консультацию</button>
+              <button type="button" class="btn btn-sage btn-sm" onclick="prefillTopic('${p.cat}','async')">Заочный разбор</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleMethod(id) {
+      const el = document.getElementById(`pcard-${id}`);
+      const isOpen = el.classList.toggle('open');
+      if (isOpen) track('method_expand', { topic: id });
+    }
+
+    function prefillTopic(topicCat, fmt) {
+      document.getElementById('liveTopic').value = topicCat;
+      document.getElementById('asyncTopic').value = topicCat;
+      switchFormat(fmt);
+      document.getElementById('formats').scrollIntoView({ behavior: 'smooth' });
+      updateAsyncPreview();
+    }
+
+    function populateTopics() {
+      const opts = PROBLEMS.map(p => `<option value="${p.cat}">${p.cat}</option>`).join('') + '<option value="Другой запрос">Другой запрос</option>';
+      document.getElementById('liveTopic').innerHTML = opts;
+      document.getElementById('asyncTopic').innerHTML = opts;
+    }
+
+    function switchFormat(fmt) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.format === fmt));
+      document.querySelectorAll('.format-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${fmt}`));
+      track('format_tab_switch', { format: fmt });
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      state.tariffId = TARIFFS[mode][0].id;
+      document.querySelectorAll('#modeButtons .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      renderTariffs();
+      renderLiveSummary();
+      track('live_option_select', { mode, tariff: state.tariffId });
+    }
+
+    function renderTariffs() {
+      const wrap = document.getElementById('tariffList');
+      wrap.innerHTML = TARIFFS[state.mode].map(t => `
+        <button type="button" class="tariff-item ${state.tariffId === t.id ? 'active' : ''}" onclick="selectTariff('${t.id}')">
+          <span><strong>${t.title}</strong><small>${t.sub}</small></span>
+          <span class="price">${t.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectTariff(id) {
+      state.tariffId = id;
+      renderTariffs();
+      renderLiveSummary();
+      track('live_option_select', { mode: state.mode, tariff: id });
+    }
+
+    function renderCalendar() {
+      document.getElementById('calendarDays').innerHTML = DAYS.map((d, i) => `
+        <button type="button" class="day-btn ${state.dayIdx === i ? 'active' : ''}" onclick="selectDay(${i})">
+          <strong>${d.key}</strong><span>${d.date.replace('Демо-день ', 'День ')}</span>
+        </button>
+      `).join('');
+      const slots = DAYS[state.dayIdx].slots;
+      if (state.slotIdx >= slots.length) state.slotIdx = 0;
+      document.getElementById('slotGrid').innerHTML = slots.map((s, i) => `
+        <button type="button" class="slot-btn ${state.slotIdx === i ? 'active' : ''}" onclick="selectSlot(${i})">${s}</button>
+      `).join('');
+    }
+
+    function selectDay(i) { state.dayIdx = i; state.slotIdx = 0; renderCalendar(); renderLiveSummary(); }
+    function selectSlot(i) {
+      state.slotIdx = i;
+      renderCalendar();
+      renderLiveSummary();
+      track('slot_select', { mode: state.mode, weekday: DAYS[state.dayIdx].key });
+    }
+
+    function renderLiveSummary() {
+      const t = TARIFFS[state.mode].find(x => x.id === state.tariffId) || TARIFFS[state.mode][0];
+      const d = DAYS[state.dayIdx];
+      const s = d.slots[state.slotIdx] || d.slots[0];
+      document.getElementById('liveSummary').innerHTML = `
+        <div class="summary-row"><span>Формат</span><strong>${state.mode === 'online' ? 'Онлайн' : 'Очно (Омск)'}</strong></div>
+        <div class="summary-row"><span>Услуга</span><span>${t.title}</span></div>
+        <div class="summary-row"><span>Выбранный слот (демо)</span><span>${d.key}, ${s}</span></div>
+        <div class="summary-row total"><span>К оплате</span><span>${t.label}</span></div>
+      `;
+    }
+
+    function updateAsyncPreview() {
+      const topic = document.getElementById('asyncTopic').value || 'Не выбрана';
+      const del = document.getElementById('asyncDelivery').value;
+      document.getElementById('asyncPreview').innerHTML = `
+        <div class="summary-row"><span>Формат</span><strong>Заочный разбор с методикой</strong></div>
+        <div class="summary-row"><span>Тема</span><span>${topic}</span></div>
+        <div class="summary-row"><span>Доставка</span><span>${del}</span></div>
+        <div class="summary-row"><span>Срок подготовки</span><span class="clarify-tag">[Уточнить у психолога]</span></div>
+        <div class="summary-row total"><span>Стоимость</span><span class="clarify-tag">[Уточнить у психолога]</span></div>
+      `;
+    }
+
+    function submitLive(e) {
+      e.preventDefault();
+      if (!document.getElementById('liveConsentPd').checked) return;
+      const t = TARIFFS[state.mode].find(x => x.id === state.tariffId);
+      notifyDemo(`Демо-заявка принята: ${t.title}. В боевой версии откроется оплата и автонапоминание.`, 'booking_submit');
+    }
+
+    function submitAsync(e) {
+      e.preventDefault();
+      if (!document.getElementById('asyncConsentPd').checked) return;
+      notifyDemo('Демо-анкета заочного разбора сформирована. В боевой версии данные сохранятся на сервере в РФ и откроется оплата с чеком.', 'async_submit');
+    }
+
+    function renderFaq() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item" id="faq-${i}">
+          <button type="button" class="faq-q" onclick="toggleFaq(${i})">
+            <span>${f.q}</span><span class="sign">+</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join('');
+    }
+    function toggleFaq(i) {
+      const el = document.getElementById(`faq-${i}`);
+      const open = el.classList.toggle('open');
+      el.querySelector('.sign').textContent = open ? '−' : '+';
+      if (open) track('faq_open', { id: i });
+    }
+
+    function toggleChat() {
+      const d = document.getElementById('chatDrawer');
+      const open = d.classList.toggle('open');
+      if (open) track('chat_open', {});
+    }
+    function addMsg(text, cls) {
+      const body = document.getElementById('chatBody');
+      const div = document.createElement('div');
+      div.className = `msg ${cls}`;
+      div.innerHTML = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+    function chatQuick(intent) {
+      track('chat_topic_pick', { intent });
+      if (intent === 'choose') {
+        addMsg('Помогите выбрать формат', 'user');
+        addMsg('Если вам важен живой диалог и разбор здесь и сейчас — подойдёт <strong>живая консультация</strong> (онлайн или Омск). Если некомфортно созваниваться — начните с <strong>заочного разбора с методикой</strong>.', 'bot');
+      } else if (intent === 'async') {
+        addMsg('Как устроен заочный разбор?', 'user');
+        addMsg('Вы описываете ситуацию в защищённой анкете (без диагнозов и паспортных данных) и получаете персональную методику. Цена и срок: <em>[Уточнить у психолога]</em>. Перейдите во вкладку «Заочный разбор».', 'bot');
+        switchFormat('async');
+      } else if (intent === 'price') {
+        addMsg('Сколько стоит консультация?', 'user');
+        addMsg('По данным B17 (актуальность подтвердить): онлайн видео 60 мин — 4 000 ₽, 90 мин — 5 000 ₽; текст 120 мин — 3 500 ₽; очно Омск 60 мин — 5 000 ₽, 90 мин — 6 000 ₽. Пакет из 5 встреч и заочный разбор — <em>[Уточнить у психолога]</em>.', 'bot');
+      } else if (intent === 'medical') {
+        addMsg('Вы ставите диагноз?', 'user');
+        addMsg('Нет. Это немедицинское психологическое консультирование: без постановки диагнозов и назначения лекарств. При клинических симптомах важно обращаться к врачу.', 'bot');
+      } else if (intent === 'crisis') {
+        addMsg('Острый кризис / тяжело прямо сейчас', 'user');
+        addMsg('Онлайн-чат не заменяет экстренную помощь. Если вам угрожает опасность или есть острые кризисные мысли — немедленно позвоните <strong>112</strong> или на круглосуточные государственные телефоны доверия.', 'bot crisis');
+        track('chat_crisis_notice', { intent: 'crisis' });
+      }
+    }
+    function chatSend(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      if (/суицид|жить не хоч|кризис|покончить|опасн/i.test(v)) {
+        addMsg(v.replace(/</g,'&lt;'), 'user');
+        addMsg('Пожалуйста, не оставайтесь наедине с этим состоянием. Этот чат не предназначен для экстренной помощи — сразу звоните <strong>112</strong> или в круглосуточную государственную службу доверия.', 'bot crisis');
+        track('chat_crisis_notice', { intent: 'free_text' });
+        return;
+      }
+      addMsg(v.replace(/</g,'&lt;'), 'user');
+      addMsg('Спасибо за вопрос! В демо-режиме я отвечаю по быстрым кнопкам ниже, а в боевой версии передам запрос с вашего согласия в CRM / психологу.', 'bot');
+    }
+
+    // Инициализация
+    document.getElementById('liveConsentPd').addEventListener('change', e => {
+      document.getElementById('liveSubmitBtn').disabled = !e.target.checked;
+    });
+    document.getElementById('asyncConsentPd').addEventListener('change', e => {
+      document.getElementById('asyncSubmitBtn').disabled = !e.target.checked;
+    });
+    document.getElementById('asyncTopic').addEventListener('change', updateAsyncPreview);
+    document.getElementById('asyncDelivery').addEventListener('change', updateAsyncPreview);
+    document.getElementById('asyncSituation').addEventListener('focus', () => track('async_form_start', {}), { once: true });
+
+    renderFilters();
+    renderProblems();
+    populateTopics();
+    renderTariffs();
+    renderCalendar();
+    renderLiveSummary();
+    updateAsyncPreview();
+    renderFaq();
+  </script>
+</body>
+</html>
