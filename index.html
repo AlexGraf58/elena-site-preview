@@ -76,18 +76,18 @@
 
           <button class="video-teaser" type="button" data-open-dialog="video-dialog">
             <span class="video-thumb">
-              <img src="./assets/img/elena-video.jpg" alt="Елена Охлопкова — видео-приветствие" width="64" height="64" />
+              <img src="./assets/img/elena-video-frame.jpg" alt="Елена Охлопкова — видео-приветствие" width="64" height="64" />
               <span class="video-play" aria-hidden="true">▶</span>
             </span>
             <span>
               <strong>Видео-приветствие обо мне (15–30 сек)</strong>
-              <span>Место под ролик · нажмите, чтобы посмотреть 2 варианта текста</span>
+              <span>Нажмите, чтобы выбрать 1 из 3 вариантов речи перед генерацией ролика</span>
             </span>
           </button>
 
           <div class="trust-strip" aria-label="Подтверждённые показатели">
             <div class="trust-item">
-              <strong>100+</strong>
+              <strong>150+</strong>
               <span>проведённых сессий · B17 Клуб-100</span>
             </div>
             <div class="trust-item">
@@ -364,7 +364,7 @@
           </button>
           <button class="format-tab" type="button" role="tab" data-format-tab="async" aria-selected="false">
             <strong>3. Заочный разбор</strong>
-            <span>Анкета → PDF-методика без созвона</span>
+            <span>2 500 ₽ · подробный опросник → PDF</span>
           </button>
         </div>
 
@@ -473,15 +473,15 @@
                 <img src="./assets/img/elena-notebook.jpg" alt="Блокнот и письменная подготовка методики" loading="lazy" />
               </div>
               <div>
-                <h3>Заочный разбор ситуации (без созвона и слота)</h3>
+                <h3>Заочный разбор ситуации — 2 500 ₽ (без созвона и слота)</h3>
                 <p class="muted">
-                  В отличие от переписки 2–3 часа, здесь <strong>нет живого диалога в конкретный час</strong>. Вы спокойно описываете ситуацию в анкете в любое время суток, а я разбираю её в своём графике и присылаю структурированный документ (PDF) с выводами и пошаговой методикой.
+                  В отличие от переписки 2–3 часа, здесь <strong>нет живого диалога в конкретный час</strong>. Вы спокойно заполняете подробный опросник из 7 блоков в любое время суток, а я разбираю ситуацию в своём графике и присылаю структурированный документ (PDF) с выводами и пошаговой методикой.
                 </p>
                 <ul class="rules-list">
                   <li><strong>Кому подойдёт:</strong> если сложно подстроиться под слот, неудобно вести диалог в реальном времени или хочется сначала получить письменную схему шагов.</li>
-                  <li><strong>Что вы получаете:</strong> персональный письменный разбор ситуации, ключевые наблюдения и 3–5 конкретных упражнений / шагов в PDF.</li>
-                  <li><strong>Без уточняющих вопросов в реальном времени:</strong> поэтому важно описать ситуацию максимально понятно прямо в анкете ниже.</li>
-                  <li><strong>Стоимость и срок ответа:</strong> <em>[уточнить у психолога — рекомендуемый ориентир 2–3 рабочих дня]</em>.</li>
+                  <li><strong>Что вы получаете:</strong> персональный письменный разбор ситуации, разбор привычных ловушек мышления и 3–5 конкретных упражнений / шагов на ближайшие 2 недели в PDF.</li>
+                  <li><strong>Без уточняющих вопросов в реальном времени:</strong> поэтому ниже раскрывается подробный опросник (~7–10 минут заполнения), который помогает дать вам точный и полезный разбор с первого раза.</li>
+                  <li><strong>Стоимость:</strong> <strong>2 500 ₽</strong> · срок ответа: <em>[подтвердить с психологом — ориентир 2–3 рабочих дня]</em>.</li>
                 </ul>
                 <div class="notice-box">
                   Заочный разбор не является медицинской услугой или постановкой диагноза. При остром кризисе позвоните <strong>112</strong>.
@@ -523,14 +523,86 @@
               <div class="error-msg" id="err-topic"><span role="img" aria-label="Ошибка">⚠</span> Выберите тему запроса.</div>
             </div>
 
-            <div class="field">
-              <label for="req-problem">Кратко опишите вашу ситуацию и запрос <span class="req-mark" aria-hidden="true">*</span></label>
-              <textarea id="req-problem" name="problem" required minlength="20" maxlength="3000" placeholder="Что сейчас происходит, как давно это длится и к какому результату вы хотели бы прийти? (минимум 20 знаков)" data-error="err-problem"></textarea>
-              <div class="field-hint">
-                <span><strong>152-ФЗ:</strong> не указывайте паспортные данные, диагнозы и ФИО третьих лиц.</span>
-                <span id="req-problem-count">0 / 3 000 зн.</span>
+            <div id="live-problem-wrap">
+              <div class="field">
+                <label for="req-problem">Кратко опишите вашу ситуацию и запрос <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="req-problem" name="problem" required minlength="20" maxlength="3000" placeholder="Что сейчас происходит, как давно это длится и к какому результату вы хотели бы прийти? (минимум 20 знаков)" data-error="err-problem"></textarea>
+                <div class="field-hint">
+                  <span><strong>152-ФЗ:</strong> не указывайте паспортные данные, диагнозы и ФИО третьих лиц.</span>
+                  <span id="req-problem-count">0 / 3 000 зн.</span>
+                </div>
+                <div class="error-msg" id="err-problem"><span role="img" aria-label="Ошибка">⚠</span> Опишите запрос хотя бы в двух фразах (минимум 20 знаков) — без этого перейти к оплате нельзя.</div>
               </div>
-              <div class="error-msg" id="err-problem"><span role="img" aria-label="Ошибка">⚠</span> Опишите запрос хотя бы в двух фразах (минимум 20 знаков) — без этого перейти к оплате нельзя.</div>
+            </div>
+
+            <!-- Подробный 7-блочный опросник для заочного разбора (2 500 ₽) -->
+            <div id="async-questionnaire-fields" hidden>
+              <div class="notice-box" style="margin-top:0;">
+                <strong>Подробный опросник заочного разбора (черновик для согласования с Еленой):</strong> заполните 7 коротких блоков — это заменит уточняющие вопросы. По <strong>152-ФЗ</strong> не указывайте паспортные данные, медицинские диагнозы и ФИО третьих лиц.
+              </div>
+
+              <div class="field">
+                <label for="aq-age">1. Ваш возраст (подтверждение 16+) <span class="req-mark" aria-hidden="true">*</span></label>
+                <select id="aq-age" name="aq_age" required disabled data-error="err-aq-age">
+                  <option value="">Выберите возрастную группу</option>
+                  <option value="16-17">16–17 лет (потребуется письменное согласие родителя)</option>
+                  <option value="18-25">18–25 лет</option>
+                  <option value="26-35">26–35 лет</option>
+                  <option value="36-45">36–45 лет</option>
+                  <option value="46+">46+ лет</option>
+                </select>
+                <div class="error-msg" id="err-aq-age"><span role="img" aria-label="Ошибка">⚠</span> Укажите возрастную группу.</div>
+              </div>
+
+              <div class="field">
+                <label for="aq-delivery">2. Куда прислать готовый PDF-разбор <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="aq-delivery" name="aq_delivery" type="email" required disabled placeholder="name@example.ru (основной канал доставки)" data-error="err-aq-delivery" />
+                <div class="error-msg" id="err-aq-delivery"><span role="img" aria-label="Ошибка">⚠</span> Укажите корректный email для получения PDF-разбора.</div>
+              </div>
+
+              <div class="field">
+                <label for="aq-situation">3. Опишите ситуацию как историю: что происходит прямо сейчас? <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="aq-situation" name="aq_situation" required disabled minlength="30" maxlength="3000" placeholder="Конкретные факты, 1–2 свежих эпизода, что стало последней каплей." data-error="err-aq-situation"></textarea>
+                <div class="error-msg" id="err-aq-situation"><span role="img" aria-label="Ошибка">⚠</span> Опишите ситуацию подробнее (минимум 30 знаков).</div>
+              </div>
+
+              <div class="field">
+                <label for="aq-duration">4. Как давно это длится и что уже пробовали? <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="aq-duration" name="aq_duration" required disabled minlength="10" maxlength="1500" placeholder="Когда проблема появилась впервые? Что помогало хотя бы ненадолго, а что — нет?" data-error="err-aq-duration"></textarea>
+                <div class="error-msg" id="err-aq-duration"><span role="img" aria-label="Ошибка">⚠</span> Расскажите кратко о длительности и прошлых попытках.</div>
+              </div>
+
+              <div class="field">
+                <label for="aq-feelings">5. Какие мысли, чувства и телесные реакции преобладают?</label>
+                <textarea id="aq-feelings" name="aq_feelings" disabled maxlength="1500" placeholder="Например: тревога, вина, злость, пустота, ночное прокручивание мыслей, нарушения сна, упадок сил."></textarea>
+              </div>
+
+              <div class="field">
+                <label for="aq-triggers">6. В каких ситуациях становится особенно тяжело и что вас обычно поддерживает?</label>
+                <textarea id="aq-triggers" name="aq_triggers" disabled maxlength="1500" placeholder="Что запускает реакцию? Что помогает хоть немного восстановиться?"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="aq-goal">7. Какого конкретного результата вы хотите от этого разбора? <span class="req-mark" aria-hidden="true">*</span></label>
+                <textarea id="aq-goal" name="aq_goal" required disabled minlength="10" maxlength="1200" placeholder="Например: понять причины своей реакции, получить готовые фразы для разговора, план из 3 шагов на 2 недели." data-error="err-aq-goal"></textarea>
+                <div class="error-msg" id="err-aq-goal"><span role="img" aria-label="Ошибка">⚠</span> Укажите желаемый результат разбора.</div>
+              </div>
+
+              <div class="field" style="background:var(--bg);padding:12px 14px;border-radius:12px;border:1px solid var(--line);">
+                <span class="option-label" style="margin-bottom:6px;">Проверка безопасности: есть ли прямо сейчас острые состояния? <span class="req-mark" aria-hidden="true">*</span></span>
+                <p class="small muted" style="margin:0 0 8px;">Суицидальные мысли, желание причинить себе вред, угроза насилия прямо сейчас, неконтролируемые панические атаки, психоз или тяжёлое состояние, мешающее вставать и обслуживать себя.</p>
+                <label class="check-row" style="margin-bottom:6px;">
+                  <input type="radio" name="async_crisis" value="no" required disabled />
+                  <span>Нет, острых состояний сейчас нет — мне подходит плановый письменный разбор.</span>
+                </label>
+                <label class="check-row" style="margin-bottom:0;">
+                  <input type="radio" name="async_crisis" value="yes" required disabled />
+                  <span>Да, есть острые проявления из списка выше.</span>
+                </label>
+                <div class="notice-box" id="async-crisis-alert" hidden style="margin:10px 0 0;background:var(--err-bg);border-color:#f5c2c0;color:var(--err);">
+                  <strong>Заочный разбор в таком состоянии не подойдёт.</strong> Пожалуйста, обратитесь за срочной очной или экстренной помощью: позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточную линию психологической помощи. Оплата за заочный разбор заблокирована ради вашей безопасности.
+                </div>
+              </div>
             </div>
 
             <label class="check-row">
@@ -576,7 +648,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Как проходит работа: реальные разборы</h2>
-          <p>Фрагменты открытых текстовых демо-консультаций на B17.ru — можно заранее увидеть стиль общения и логику работы. <em>(Последняя демо-консультация будет исключена после указания её названия.)</em></p>
+          <p>Фрагменты открытых текстовых демо-консультаций на B17.ru — можно заранее увидеть стиль общения и логику работы.</p>
         </div>
 
         <div class="cards-3" style="margin-bottom:36px;">
@@ -711,7 +783,7 @@
           <details class="faq-item">
             <summary>Чем переписка 2–3 часа отличается от заочного разбора?</summary>
             <div class="faq-body">
-              <p>В <strong>переписке (3 500 ₽)</strong> мы назначаем конкретное время, и 2–3 часа подряд идёт живой диалог с уточняющими вопросами. В <strong>заочном разборе</strong> созвона и слота нет: вы заполняете анкету в любое время и получаете готовый письменный разбор и пошаговую методику в PDF.</p>
+              <p>В <strong>переписке (3 500 ₽)</strong> мы назначаем конкретное время, и 2–3 часа подряд идёт живой диалог с уточняющими вопросами. В <strong>заочном разборе (2 500 ₽)</strong> созвона и слота нет: вы заполняете подробный опросник из 7 блоков в любое время и получаете готовый письменный разбор и пошаговую методику в PDF.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -750,7 +822,7 @@
         <div>
           <strong style="color:#fff;">Контакты и площадки</strong>
           <p style="margin-top:8px;line-height:1.8;color:#d6c8b8;">
-            <em>Прямые контакты (телефон / мессенджеры / email) будут добавлены перед запуском.</em><br />
+            <span data-contacts-slot><em>Прямые контакты (телефон / мессенджеры / email) будут добавлены перед запуском.</em></span><br />
             <a href="https://vk.ru/elenaanatolyevnao" target="_blank" rel="noopener">Личный блог ВК</a> · <a href="https://vk.ru/psyholog_ohlopkova" target="_blank" rel="noopener">Группа ВК</a><br />
             <a href="https://www.b17.ru/ohlopkova_elena/" target="_blank" rel="noopener">B17.ru</a> · <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener">Дзен</a>
           </p>
@@ -763,21 +835,25 @@
     </div>
   </footer>
 
-  <!-- Диалог: видео-приветствие и 2 текста -->
+  <!-- Диалог: видео-приветствие и 3 варианта речи -->
   <dialog id="video-dialog" closedby="any" aria-labelledby="video-dialog-title">
     <div class="dialog-head">
-      <h3 id="video-dialog-title">Видео-приветствие (15–30 сек)</h3>
+      <h3 id="video-dialog-title">Видео-приветствие — выберите вариант речи</h3>
       <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
     </div>
     <div class="dialog-body">
-      <p class="small muted">Здесь разместим готовый короткий ролик Елены. Ниже — два согласованных варианта текста для записи (спокойный темп, светлый кабинет):</p>
+      <p class="small muted">На основе видеозаписи Елены (<code>IMG_5344.mp4</code>) подготовили 3 варианта текста. После утверждения одного из них сгенерируем готовый ролик, оживив присланное фото:</p>
       <div class="script-card">
-        <strong>Вариант А (~18–20 сек, максимально живой)</strong>
-        <p style="margin:6px 0 0;">«Здравствуйте. Я Елена Охлопкова, практикующий психолог. Ко мне приходят, когда вроде бы всё держится — работа, семья, дела — а внутри тревога, усталость или постоянное прокручивание мыслей. Я работаю спокойно и структурно: без громких обещаний и эзотерики. Вместе разбираем, что происходит, и ищем понятные шаги — очно в Омске, онлайн или по переписке. Выбирайте удобный формат ниже — буду рада помочь.»</p>
+        <strong>Вариант 1 (~28–30 сек, её живые фразы из видео)</strong>
+        <p style="margin:6px 0 0;">«Приветствую вас, дорогие друзья. Мне очень приятно, что вы нашли мой сайт и зашли на него. Я понимаю, что выбор психолога — это непростой и ответственный момент. В работе я ориентирована на быстрое — в рамках возможного, разумеется — решение вашей проблемы. И самое главное помните: ваши проблемы — это не вы. Всё решаемо. Жду вас на своих консультациях.»</p>
       </div>
       <div class="script-card">
-        <strong>Вариант Б (~25–30 сек, с акцентом на границы)</strong>
-        <p style="margin:6px 0 0;">«Здравствуйте. Меня зовут Елена Охлопкова. В своей работе я опираюсь на спокойный диалог и проверенные методы психологии — без диагнозов, оценок и лишнего шума. Я беру не больше двух-трёх клиентов в день, чтобы по-настоящему вникать в каждую историю. Если вы чувствуете выгорание, застреваете в самокритике или устали от трудных разговоров — здесь можно записаться на живую встречу в Омске, онлайн или на письменную консультацию в переписке. До встречи.»</p>
+        <strong>Вариант 2 (~26–28 сек, структурный экспертный)</strong>
+        <p style="margin:6px 0 0;">«Здравствуйте. Я Елена Охлопкова, практикующий психолог. Мои первые образования — экономическое и юридическое, поэтому я смотрю на ситуацию структурно и без воды. За плечами уже больше ста пятидесяти консультаций и четыре тысячи восемьсот часов профильной подготовки. В работе сочетаю нарративный подход, психоанализ, гештальт и КПТ. Выбирайте удобный формат ниже — буду рада помочь.»</p>
+      </div>
+      <div class="script-card">
+        <strong>Вариант 3 (~18–20 сек, спокойный под заголовок сайта)</strong>
+        <p style="margin:6px 0 0;">«Здравствуйте. Меня зовут Елена Охлопкова. Здесь — спокойная работа с состоянием без лишнего шума, оценок и громких обещаний. Я беру не больше двух-трёх клиентов в день, чтобы по-настоящему вникать в вашу историю. Очно в Омске, онлайн, по переписке или в заочном разборе — выберите формат, который подходит именно вам.»</p>
       </div>
     </div>
   </dialog>
