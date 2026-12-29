@@ -1,6 +1,34 @@
 (function () {
   'use strict';
 
+  // --- Единый блок контактов (заполнить после передачи от Елены — появятся везде автоматически) ---
+  const SITE_CONTACTS = {
+    phone: '',     // например: '+7 913 ...'
+    email: '',     // например: 'name@yandex.ru'
+    telegram: '',  // например: 'https://t.me/username'
+    max: '',       // например: 'https://max.ru/...'
+  };
+
+  document.querySelectorAll('[data-contacts-slot]').forEach((slot) => {
+    const items = [];
+    if (SITE_CONTACTS.phone) {
+      const cleanTel = SITE_CONTACTS.phone.replace(/[^\d+]/g, '');
+      items.push(`<a href="tel:${escapeHtml(cleanTel)}">${escapeHtml(SITE_CONTACTS.phone)}</a>`);
+    }
+    if (SITE_CONTACTS.email) {
+      items.push(`<a href="mailto:${escapeHtml(SITE_CONTACTS.email)}">${escapeHtml(SITE_CONTACTS.email)}</a>`);
+    }
+    if (SITE_CONTACTS.telegram) {
+      items.push(`<a href="${escapeHtml(SITE_CONTACTS.telegram)}" target="_blank" rel="noopener">Telegram</a>`);
+    }
+    if (SITE_CONTACTS.max) {
+      items.push(`<a href="${escapeHtml(SITE_CONTACTS.max)}" target="_blank" rel="noopener">MAX</a>`);
+    }
+    slot.innerHTML = items.length
+      ? items.join(' · ')
+      : '<em>Прямые контакты (телефон / мессенджеры / email) будут добавлены перед запуском.</em>';
+  });
+
   // --- Мобильное меню ---
   const menuBtn = document.querySelector('[data-menu-btn]');
   const mobileNav = document.querySelector('[data-mobile-nav]');
@@ -226,6 +254,35 @@
     const bookingForm = document.getElementById('booking-form');
     const bookingResult = document.getElementById('booking-result');
     const slotWrap = document.getElementById('slot-picker-wrap');
+    const liveProblemWrap = document.getElementById('live-problem-wrap');
+    const asyncFieldsWrap = document.getElementById('async-questionnaire-fields');
+    const asyncCrisisAlert = document.getElementById('async-crisis-alert');
+    const asyncCrisisInputs = document.querySelectorAll('input[name="async_crisis"]');
+
+    const syncModeFields = () => {
+      const isAsync = state.tab === 'async';
+      if (liveProblemWrap) {
+        liveProblemWrap.hidden = isAsync;
+        liveProblemWrap.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.disabled = isAsync;
+        });
+      }
+      if (asyncFieldsWrap) {
+        asyncFieldsWrap.hidden = !isAsync;
+        asyncFieldsWrap.querySelectorAll('input, select, textarea').forEach((el) => {
+          el.disabled = !isAsync;
+        });
+      }
+    };
+
+    const syncCrisisWarning = () => {
+      if (!asyncCrisisAlert) return false;
+      const chosen = document.querySelector('input[name="async_crisis"]:checked');
+      const isAcute = state.tab === 'async' && chosen && chosen.value === 'yes';
+      asyncCrisisAlert.hidden = !isAcute;
+      return Boolean(isAcute);
+    };
+    asyncCrisisInputs.forEach((inp) => inp.addEventListener('change', syncCrisisWarning));
 
     const renderSlots = () => {
       if (!slotsContainer) return;
@@ -288,15 +345,20 @@
         }
         if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 3 500 ₽ (демо)';
       } else {
-        if (totalEl) totalEl.textContent = '[Уточнить цену]';
+        if (totalEl) totalEl.textContent = '2 500 ₽';
         if (noteEl) noteEl.textContent = 'Заочный письменный разбор в PDF · без созвона и привязки к часу';
+        if (installmentEl) {
+          installmentEl.textContent = 'Оплата картой РФ и СБП с автоматическим чеком «Мой налог» (НПД). Готовый разбор и 3–5 шагов приходят в PDF.';
+        }
         if (cabinetsBox) cabinetsBox.hidden = true;
         if (slotWrap) slotWrap.hidden = true;
         if (rulesSummary) {
-          rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> вы заполняете анкету в любое время — ответ и персональная методика в PDF приходят в согласованный срок. Чек «Мой налог» (НПД) выдаётся автоматически.`;
+          rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> заполните подробный опросник выше (7 коротких блоков). Ответ и персональная методика в PDF приходят без созвона. Чек «Мой налог» (НПД) выдаётся автоматически.`;
         }
-        if (submitBtn) submitBtn.textContent = 'Отправить анкету заочного разбора (демо)';
+        if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 2 500 ₽ (демо)';
       }
+      syncModeFields();
+      syncCrisisWarning();
     };
 
     const switchTab = (name) => {
@@ -359,8 +421,12 @@
     if (bookingForm) {
       bookingForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (syncCrisisWarning()) {
+          asyncCrisisAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
         if (!bookingForm.checkValidity()) {
-          const firstBad = bookingForm.querySelector(':invalid');
+          const firstBad = bookingForm.querySelector(':invalid:not(:disabled)');
           if (firstBad) firstBad.focus();
           return;
         }
@@ -370,7 +436,7 @@
           ? `Живая консультация (${state.mode === 'online' ? 'онлайн' : state.mode === 'offline' ? 'очно, Омск' : 'парная/семейная'}, ${state.duration} мин, ${state.pkg === 1 ? 'разовая' : 'пакет ' + state.pkg + ' встреч'}, слот ${state.slot})`
           : state.tab === 'chat'
             ? `Консультация по переписке 2–3 ч. (${state.messenger}, 3 500 ₽)`
-            : 'Заочный разбор ситуации (PDF, цена уточняется)';
+            : 'Заочный разбор ситуации (подробный опросник → PDF, 2 500 ₽)';
 
         if (bookingResult) {
           bookingResult.innerHTML = `
@@ -378,7 +444,7 @@
             Имя: <b>${escapeHtml(name)}</b><br />
             Формат: <b>${escapeHtml(label)}</b><br />
             Тема: <b>${escapeHtml(topic)}</b><br />
-            <span class="small muted">На боевом сайте после нажатия этой кнопки откроется защищённая страница оплаты (Prodamus / ЮKassa, СБП, карта РФ, чек «Мой налог»), и слот зафиксируется автоматически.</span>
+            <span class="small muted">На боевом сайте после нажатия этой кнопки откроется всплывающее окно оплаты (Prodamus / ЮKassa, СБП, карта РФ, чек «Мой налог») — без ухода с сайта.</span>
           `;
           bookingResult.classList.add('visible');
           bookingResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -433,10 +499,10 @@
       return 'Если вам или близким сейчас угрожает опасность, онлайн-чат не заменяет экстренную помощь. Позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточный телефон доверия МЧС / скорую помощь.';
     }
     if (/разниц|переписк|заочн/i.test(q)) {
-      return '<strong>Переписка (3 500 ₽)</strong> — живой диалог в согласованное окно 2–3 часа. <strong>Заочный разбор</strong> — вы присылаете анкету в любое время без слота и получаете готовый письменный разбор в PDF.';
+      return '<strong>Переписка (3 500 ₽)</strong> — живой диалог в согласованное окно 2–3 часа. <strong>Заочный разбор (2 500 ₽)</strong> — вы заполняете подробный опросник из 7 блоков в любое время без слота и получаете готовый письменный разбор в PDF.';
     }
     if (/цен|стоим|пакет|рассроч|оплат/i.test(q)) {
-      return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
+      return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Заочный разбор (PDF): 2 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
     }
     if (/отмен|перенос|неявк|возврат|брон/i.test(q)) {
       return '100% предоплата фиксирует слот и выдаётся чек «Мой налог». При неявке на очную встречу удерживается фактический расход — бронь кабинета <strong>1 500 ₽</strong> (ст. 32 ЗоЗПП). По пакетам при отказе возвращается остаток по пакетной цене.';
