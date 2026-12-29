@@ -887,7 +887,7 @@ dialog::backdrop {
   .trust-strip { grid-template-columns: repeat(4, 1fr); }
   .diploma-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .format-tabs { grid-template-columns: repeat(3, 1fr); }
+  .format-tabs { grid-template-columns: repeat(2, 1fr); }
   .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

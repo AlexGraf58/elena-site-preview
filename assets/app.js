@@ -225,7 +225,7 @@
     };
 
     const state = {
-      tab: 'live', // live | chat | async
+      tab: 'live', // live | chat
       mode: 'online', // online | offline | pair
       duration: 60,
       pkg: 1, // 1 | 5 | 10
@@ -254,35 +254,6 @@
     const bookingForm = document.getElementById('booking-form');
     const bookingResult = document.getElementById('booking-result');
     const slotWrap = document.getElementById('slot-picker-wrap');
-    const liveProblemWrap = document.getElementById('live-problem-wrap');
-    const asyncFieldsWrap = document.getElementById('async-questionnaire-fields');
-    const asyncCrisisAlert = document.getElementById('async-crisis-alert');
-    const asyncCrisisInputs = document.querySelectorAll('input[name="async_crisis"]');
-
-    const syncModeFields = () => {
-      const isAsync = state.tab === 'async';
-      if (liveProblemWrap) {
-        liveProblemWrap.hidden = isAsync;
-        liveProblemWrap.querySelectorAll('input, select, textarea').forEach((el) => {
-          el.disabled = isAsync;
-        });
-      }
-      if (asyncFieldsWrap) {
-        asyncFieldsWrap.hidden = !isAsync;
-        asyncFieldsWrap.querySelectorAll('input, select, textarea').forEach((el) => {
-          el.disabled = !isAsync;
-        });
-      }
-    };
-
-    const syncCrisisWarning = () => {
-      if (!asyncCrisisAlert) return false;
-      const chosen = document.querySelector('input[name="async_crisis"]:checked');
-      const isAcute = state.tab === 'async' && chosen && chosen.value === 'yes';
-      asyncCrisisAlert.hidden = !isAcute;
-      return Boolean(isAcute);
-    };
-    asyncCrisisInputs.forEach((inp) => inp.addEventListener('change', syncCrisisWarning));
 
     const renderSlots = () => {
       if (!slotsContainer) return;
@@ -335,30 +306,19 @@
           }
         }
         if (submitBtn) submitBtn.textContent = `Перейти к оплате · ${fmt(total)} (демо)`;
-      } else if (state.tab === 'chat') {
+      } else {
         if (totalEl) totalEl.textContent = '3 500 ₽';
         if (noteEl) noteEl.textContent = `Окно переписки 2–3 часа · ${state.messenger} · будни 10:00–21:00 МСК`;
+        if (installmentEl) {
+          installmentEl.textContent = 'Оплата картой РФ и СБП с автоматическим чеком «Мой налог» (НПД).';
+        }
         if (cabinetsBox) cabinetsBox.hidden = true;
         if (slotWrap) slotWrap.hidden = true;
         if (rulesSummary) {
           rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата · чек «Мой налог» (НПД) · время согласуется индивидуально в будни 10:00–21:00 МСК. Переписка хранится 12 мес., затем удаляется.`;
         }
         if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 3 500 ₽ (демо)';
-      } else {
-        if (totalEl) totalEl.textContent = '2 500 ₽';
-        if (noteEl) noteEl.textContent = 'Заочный письменный разбор в PDF · без созвона и привязки к часу';
-        if (installmentEl) {
-          installmentEl.textContent = 'Оплата картой РФ и СБП с автоматическим чеком «Мой налог» (НПД). Готовый разбор и 3–5 шагов приходят в PDF.';
-        }
-        if (cabinetsBox) cabinetsBox.hidden = true;
-        if (slotWrap) slotWrap.hidden = true;
-        if (rulesSummary) {
-          rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> заполните подробный опросник выше (7 коротких блоков). Ответ и персональная методика в PDF приходят без созвона. Чек «Мой налог» (НПД) выдаётся автоматически.`;
-        }
-        if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 2 500 ₽ (демо)';
       }
-      syncModeFields();
-      syncCrisisWarning();
     };
 
     const switchTab = (name) => {
@@ -421,10 +381,6 @@
     if (bookingForm) {
       bookingForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        if (syncCrisisWarning()) {
-          asyncCrisisAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          return;
-        }
         if (!bookingForm.checkValidity()) {
           const firstBad = bookingForm.querySelector(':invalid:not(:disabled)');
           if (firstBad) firstBad.focus();
@@ -434,9 +390,7 @@
         const name = (document.getElementById('req-name')?.value || '').trim();
         const label = state.tab === 'live'
           ? `${state.mode === 'offline' ? 'Очная консультация (Омск)' : state.mode === 'online' ? 'Онлайн-консультация' : 'Парная / семейная консультация'} (${state.duration} мин, ${state.pkg === 1 ? 'разовая' : 'пакет ' + state.pkg + ' встреч'}, слот ${state.slot})`
-          : state.tab === 'chat'
-            ? `Консультация по переписке 2–3 ч. (${state.messenger}, 3 500 ₽)`
-            : 'Заочный разбор ситуации (подробный опросник → PDF, 2 500 ₽)';
+          : `Консультация по переписке 2–3 ч. (${state.messenger}, 3 500 ₽)`;
 
         if (bookingResult) {
           bookingResult.innerHTML = `
@@ -498,11 +452,11 @@
     if (/суицид|не хочу жить|покончить|самоповреж|насилие прямо|остр(ый|ая|ое)|паническ.*сейчас|кризис/i.test(q)) {
       return 'Если вам или близким сейчас угрожает опасность, онлайн-чат не заменяет экстренную помощь. Позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточный телефон доверия МЧС / скорую помощь.';
     }
-    if (/разниц|переписк|заочн/i.test(q)) {
-      return '<strong>Переписка (3 500 ₽)</strong> — диалог в реальном времени в согласованное окно 2–3 часа. <strong>Заочный разбор (2 500 ₽)</strong> — вы заполняете подробный опросник из 7 блоков в любое время без слота и получаете готовый письменный разбор в PDF.';
+    if (/переписк|мессенджер|текст/i.test(q)) {
+      return '<strong>Переписка (3 500 ₽)</strong> — диалог в реальном времени в согласованное окно 2–3 часа (будни, 10:00–21:00 МСК) в Telegram, VK или MAX. Заранее вы присылаете запрос до 3 000 знаков, в конце получаете 3–5 конкретных шагов.';
     }
     if (/цен|стоим|пакет|рассроч|оплат/i.test(q)) {
-      return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Заочный разбор (PDF): 2 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
+      return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
     }
     if (/отмен|перенос|неявк|возврат|брон/i.test(q)) {
       return '100% предоплата фиксирует слот и выдаётся чек «Мой налог». При неявке на очную встречу удерживается фактический расход — бронь кабинета <strong>1 500 ₽</strong> (ст. 32 ЗоЗПП). По пакетам при отказе возвращается остаток по пакетной цене.';
@@ -513,7 +467,7 @@
     if (/подрост|16|17|возраст/i.test(q)) {
       return 'Елена Анатольевна Охлопкова работает с возрастом <strong>16+</strong>. Для клиентов 16–17 лет потребуется письменное согласие родителя или законного представителя.';
     }
-    return 'Я помогу сориентироваться по ценам, расписанию, правилам отмены и отличию переписки от заочного разбора. Выберите быстрый вопрос выше или напишите свой.';
+    return 'Я помогу сориентироваться по ценам, расписанию, правилам отмены и правилам переписки. Выберите быстрый вопрос выше или напишите свой.';
   };
 
   if (chatFab && chatPanel) {

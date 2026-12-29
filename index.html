@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Елена Анатольевна Охлопкова — практикующий психолог, г. Омск и онлайн</title>
-  <meta name="description" content="Спокойная работа с состоянием без лишнего шума. Практикующий психолог Елена Анатольевна Охлопкова (16+): очно в Омске, онлайн, переписка 2–3 часа, заочный разбор, пакеты со скидкой 25% и онлайн-программы." />
+  <meta name="description" content="Спокойная работа с состоянием без лишнего шума. Практикующий психолог Елена Анатольевна Охлопкова (16+): очно в Омске, онлайн, переписка 2–3 часа, пакеты со скидкой 25% и онлайн-программы." />
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
@@ -71,7 +71,7 @@
 
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="#booking" data-jump-tab="live">Записаться на консультацию</a>
-            <button class="btn btn-secondary" type="button" data-jump-tab="chat">Переписка / заочный разбор</button>
+            <button class="btn btn-secondary" type="button" data-jump-tab="chat">Консультация по переписке</button>
           </div>
 
           <button class="video-teaser" type="button" data-open-dialog="video-dialog">
@@ -362,10 +362,6 @@
             <strong>2. Переписка 2–3 часа</strong>
             <span>3 500 ₽ · VK, MAX, Telegram</span>
           </button>
-          <button class="format-tab" type="button" role="tab" data-format-tab="async" aria-selected="false">
-            <strong>3. Заочный разбор</strong>
-            <span>2 500 ₽ · подробный опросник → PDF</span>
-          </button>
         </div>
 
         <div class="booking-card">
@@ -466,30 +462,6 @@
             </div>
           </div>
 
-          <!-- Вкладка 3: Заочный разбор -->
-          <div data-format-panel="async" hidden>
-            <div class="format-split">
-              <div class="format-photo">
-                <img src="./assets/img/elena-notebook.jpg" alt="Блокнот и письменная подготовка методики" loading="lazy" />
-              </div>
-              <div>
-                <h3>Заочный разбор ситуации — 2 500 ₽ (без созвона и слота)</h3>
-                <p class="muted">
-                  В отличие от переписки 2–3 часа, здесь <strong>нет диалога в реальном времени в конкретный час</strong>. Вы спокойно заполняете подробный опросник из 7 блоков в любое время суток, а я разбираю ситуацию в своём графике и присылаю структурированный документ (PDF) с выводами и пошаговой методикой.
-                </p>
-                <ul class="rules-list">
-                  <li><strong>Кому подойдёт:</strong> если сложно подстроиться под слот, неудобно вести диалог в реальном времени или хочется сначала получить письменную схему шагов.</li>
-                  <li><strong>Что вы получаете:</strong> персональный письменный разбор ситуации, разбор привычных ловушек мышления и 3–5 конкретных упражнений / шагов на ближайшие 2 недели в PDF.</li>
-                  <li><strong>Без уточняющих вопросов в реальном времени:</strong> поэтому ниже раскрывается подробный опросник (~7–10 минут заполнения), который помогает дать вам точный и полезный разбор с первого раза.</li>
-                  <li><strong>Стоимость:</strong> <strong>2 500 ₽</strong> · срок ответа: <em>[подтвердить с психологом — ориентир 2–3 рабочих дня]</em>.</li>
-                </ul>
-                <div class="notice-box">
-                  Заочный разбор не является медицинской услугой или постановкой диагноза. При остром кризисе позвоните <strong>112</strong>.
-                </div>
-              </div>
-            </div>
-          </div>
-
           <!-- Общая сводка цены -->
           <div class="price-banner" aria-live="polite">
             <span class="total" id="price-total">4 000 ₽</span>
@@ -532,76 +504,6 @@
                   <span id="req-problem-count">0 / 3 000 зн.</span>
                 </div>
                 <div class="error-msg" id="err-problem"><span role="img" aria-label="Ошибка">⚠</span> Опишите запрос хотя бы в двух фразах (минимум 20 знаков) — без этого перейти к оплате нельзя.</div>
-              </div>
-            </div>
-
-            <!-- Подробный 7-блочный опросник для заочного разбора (2 500 ₽) -->
-            <div id="async-questionnaire-fields" hidden>
-              <div class="notice-box" style="margin-top:0;">
-                <strong>Подробный опросник заочного разбора (черновик для согласования с Еленой Анатольевной Охлопковой):</strong> заполните 7 коротких блоков — это заменит уточняющие вопросы. По <strong>152-ФЗ</strong> не указывайте паспортные данные, медицинские диагнозы и ФИО третьих лиц.
-              </div>
-
-              <div class="field">
-                <label for="aq-age">1. Ваш возраст (подтверждение 16+) <span class="req-mark" aria-hidden="true">*</span></label>
-                <select id="aq-age" name="aq_age" required disabled data-error="err-aq-age">
-                  <option value="">Выберите возрастную группу</option>
-                  <option value="16-17">16–17 лет (потребуется письменное согласие родителя)</option>
-                  <option value="18-25">18–25 лет</option>
-                  <option value="26-35">26–35 лет</option>
-                  <option value="36-45">36–45 лет</option>
-                  <option value="46+">46+ лет</option>
-                </select>
-                <div class="error-msg" id="err-aq-age"><span role="img" aria-label="Ошибка">⚠</span> Укажите возрастную группу.</div>
-              </div>
-
-              <div class="field">
-                <label for="aq-delivery">2. Куда прислать готовый PDF-разбор <span class="req-mark" aria-hidden="true">*</span></label>
-                <input id="aq-delivery" name="aq_delivery" type="email" required disabled placeholder="name@example.ru (основной канал доставки)" data-error="err-aq-delivery" />
-                <div class="error-msg" id="err-aq-delivery"><span role="img" aria-label="Ошибка">⚠</span> Укажите корректный email для получения PDF-разбора.</div>
-              </div>
-
-              <div class="field">
-                <label for="aq-situation">3. Опишите ситуацию как историю: что происходит прямо сейчас? <span class="req-mark" aria-hidden="true">*</span></label>
-                <textarea id="aq-situation" name="aq_situation" required disabled minlength="30" maxlength="3000" placeholder="Конкретные факты, 1–2 свежих эпизода, что стало последней каплей." data-error="err-aq-situation"></textarea>
-                <div class="error-msg" id="err-aq-situation"><span role="img" aria-label="Ошибка">⚠</span> Опишите ситуацию подробнее (минимум 30 знаков).</div>
-              </div>
-
-              <div class="field">
-                <label for="aq-duration">4. Как давно это длится и что уже пробовали? <span class="req-mark" aria-hidden="true">*</span></label>
-                <textarea id="aq-duration" name="aq_duration" required disabled minlength="10" maxlength="1500" placeholder="Когда проблема появилась впервые? Что помогало хотя бы ненадолго, а что — нет?" data-error="err-aq-duration"></textarea>
-                <div class="error-msg" id="err-aq-duration"><span role="img" aria-label="Ошибка">⚠</span> Расскажите кратко о длительности и прошлых попытках.</div>
-              </div>
-
-              <div class="field">
-                <label for="aq-feelings">5. Какие мысли, чувства и телесные реакции преобладают?</label>
-                <textarea id="aq-feelings" name="aq_feelings" disabled maxlength="1500" placeholder="Например: тревога, вина, злость, пустота, ночное прокручивание мыслей, нарушения сна, упадок сил."></textarea>
-              </div>
-
-              <div class="field">
-                <label for="aq-triggers">6. В каких ситуациях становится особенно тяжело и что вас обычно поддерживает?</label>
-                <textarea id="aq-triggers" name="aq_triggers" disabled maxlength="1500" placeholder="Что запускает реакцию? Что помогает хоть немного восстановиться?"></textarea>
-              </div>
-
-              <div class="field">
-                <label for="aq-goal">7. Какого конкретного результата вы хотите от этого разбора? <span class="req-mark" aria-hidden="true">*</span></label>
-                <textarea id="aq-goal" name="aq_goal" required disabled minlength="10" maxlength="1200" placeholder="Например: понять причины своей реакции, получить готовые фразы для разговора, план из 3 шагов на 2 недели." data-error="err-aq-goal"></textarea>
-                <div class="error-msg" id="err-aq-goal"><span role="img" aria-label="Ошибка">⚠</span> Укажите желаемый результат разбора.</div>
-              </div>
-
-              <div class="field" style="background:var(--bg);padding:12px 14px;border-radius:12px;border:1px solid var(--line);">
-                <span class="option-label" style="margin-bottom:6px;">Проверка безопасности: есть ли прямо сейчас острые состояния? <span class="req-mark" aria-hidden="true">*</span></span>
-                <p class="small muted" style="margin:0 0 8px;">Суицидальные мысли, желание причинить себе вред, угроза насилия прямо сейчас, неконтролируемые панические атаки, психоз или тяжёлое состояние, мешающее вставать и обслуживать себя.</p>
-                <label class="check-row" style="margin-bottom:6px;">
-                  <input type="radio" name="async_crisis" value="no" required disabled />
-                  <span>Нет, острых состояний сейчас нет — мне подходит плановый письменный разбор.</span>
-                </label>
-                <label class="check-row" style="margin-bottom:0;">
-                  <input type="radio" name="async_crisis" value="yes" required disabled />
-                  <span>Да, есть острые проявления из списка выше.</span>
-                </label>
-                <div class="notice-box" id="async-crisis-alert" hidden style="margin:10px 0 0;background:var(--err-bg);border-color:#f5c2c0;color:var(--err);">
-                  <strong>Заочный разбор в таком состоянии не подойдёт.</strong> Пожалуйста, обратитесь за срочной очной или экстренной помощью: позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточную линию психологической помощи. Оплата за заочный разбор заблокирована ради вашей безопасности.
-                </div>
               </div>
             </div>
 
@@ -781,9 +683,9 @@
             </div>
           </details>
           <details class="faq-item">
-            <summary>Чем переписка 2–3 часа отличается от заочного разбора?</summary>
+            <summary>Как проходит консультация по переписке (2–3 часа)?</summary>
             <div class="faq-body">
-              <p>В <strong>переписке (3 500 ₽)</strong> мы назначаем конкретное время, и 2–3 часа подряд идёт диалог в реальном времени с уточняющими вопросами. В <strong>заочном разборе (2 500 ₽)</strong> созвона и слота нет: вы заполняете подробный опросник из 7 блоков в любое время и получаете готовый письменный разбор и пошаговую методику в PDF.</p>
+              <p>Вы оплачиваете консультацию (<strong>3 500 ₽</strong>), присылаете описание ситуации по анкете из 5 пунктов (до 3 000 знаков), и в согласованное время (будни, 10:00–21:00 МСК) в течение 2–3 часов идёт диалог в реальном времени в Telegram, VK или MAX с уточняющими вопросами и итоговыми 3–5 шагами.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -830,7 +732,7 @@
       </div>
 
       <div class="footer-disclaimer">
-        Услуги психологического консультирования, письменных разборов и онлайн-программ носят немедицинский характер, не являются медицинской помощью, диагностикой или лечением. В экстренных и жизнеугрожающих ситуациях звоните <strong>112</strong> (единый номер экстренных служб) или обращайтесь на круглосуточные государственные телефоны доверия. Демонстрационная версия сайта для проверки — оплата и отправка заявок не выполняются.
+        Услуги психологического консультирования, консультаций по переписке и онлайн-программ носят немедицинский характер, не являются медицинской помощью, диагностикой или лечением. В экстренных и жизнеугрожающих ситуациях звоните <strong>112</strong> (единый номер экстренных служб) или обращайтесь на круглосуточные государственные телефоны доверия. Демонстрационная версия сайта для проверки — оплата и отправка заявок не выполняются.
       </div>
     </div>
   </footer>
@@ -853,7 +755,7 @@
       </div>
       <div class="script-card">
         <strong>Вариант 3 (~18–20 сек, спокойный под заголовок сайта)</strong>
-        <p style="margin:6px 0 0;">«Здравствуйте. Меня зовут Елена Анатольевна Охлопкова. Здесь — спокойная работа с состоянием без лишнего шума, оценок и громких обещаний. Я беру не больше двух-трёх клиентов в день, чтобы по-настоящему вникать в вашу историю. Очно в Омске, онлайн, по переписке или в заочном разборе — выберите формат, который подходит именно вам.»</p>
+        <p style="margin:6px 0 0;">«Здравствуйте. Меня зовут Елена Анатольевна Охлопкова. Здесь — спокойная работа с состоянием без лишнего шума, оценок и громких обещаний. Я беру не больше двух-трёх клиентов в день, чтобы по-настоящему вникать в вашу историю. Очно в Омске, онлайн или по переписке — выберите формат, который подходит именно вам.»</p>
       </div>
     </div>
   </dialog>
@@ -878,11 +780,11 @@
       <button id="chat-close" type="button" aria-label="Закрыть помощник">×</button>
     </div>
     <div class="chat-messages" id="chat-messages">
-      <div class="chat-msg bot">Здравствуйте! Помогу разобраться с ценами, пакетами, отменой, кабинетами в Омске и отличием переписки от заочного разбора.</div>
+      <div class="chat-msg bot">Здравствуйте! Помогу разобраться с ценами, пакетами, отменой, кабинетами в Омске и правилами переписки.</div>
     </div>
     <div class="chat-quick">
       <button type="button" data-chat-q="цены и рассрочка">Цены и рассрочка</button>
-      <button type="button" data-chat-q="разница переписки и заочного">Переписка vs заочно</button>
+      <button type="button" data-chat-q="переписка 2-3 часа">Переписка 2–3 часа</button>
       <button type="button" data-chat-q="отмена и бронь">Отмена и бронь</button>
       <button type="button" data-chat-q="адреса в Омске">Адреса в Омске</button>
       <button type="button" data-chat-q="кризис">Острый кризис</button>
