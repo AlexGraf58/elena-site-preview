@@ -47,6 +47,9 @@
 
   // --- Нативные модальные диалоги с light-dismiss fallback (Modern Web Guidance) ---
   document.querySelectorAll('dialog').forEach((dialog) => {
+    dialog.addEventListener('close', () => {
+      dialog.querySelectorAll('video').forEach((v) => v.pause());
+    });
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       dialog.addEventListener('click', (event) => {
         if (event.target !== dialog) return;
@@ -65,7 +68,11 @@
   document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dlg = document.getElementById(btn.dataset.openDialog);
-      if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+      if (dlg && typeof dlg.showModal === 'function') {
+        dlg.showModal();
+        const vid = dlg.querySelector('video');
+        if (vid) vid.play().catch(() => {});
+      }
     });
   });
 

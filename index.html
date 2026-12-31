@@ -76,12 +76,12 @@
 
           <button class="video-teaser" type="button" data-open-dialog="video-dialog">
             <span class="video-thumb">
-              <img src="./assets/img/elena-video-frame.jpg" alt="Елена Анатольевна Охлопкова — видео-приветствие" width="64" height="64" />
+              <img src="./assets/img/elena-video-poster.jpg" alt="Елена Анатольевна Охлопкова — видео-приветствие" width="64" height="64" />
               <span class="video-play" aria-hidden="true">▶</span>
             </span>
             <span>
-              <strong>Видео-приветствие обо мне (15–30 сек)</strong>
-              <span>Нажмите, чтобы выбрать 1 из 3 вариантов речи перед генерацией ролика</span>
+              <strong>Видео-приветствие обо мне (35 сек)</strong>
+              <span>Нажмите, чтобы познакомиться со мной и моим подходом</span>
             </span>
           </button>
 
@@ -737,25 +737,22 @@
     </div>
   </footer>
 
-  <!-- Диалог: видео-приветствие и 3 варианта речи -->
-  <dialog id="video-dialog" closedby="any" aria-labelledby="video-dialog-title">
+  <!-- Диалог: видео-приветствие -->
+  <dialog id="video-dialog" class="dialog-video" closedby="any" aria-labelledby="video-dialog-title">
     <div class="dialog-head">
-      <h3 id="video-dialog-title">Видео-приветствие — выберите вариант речи</h3>
+      <h3 id="video-dialog-title">Видео-приветствие · Елена Анатольевна Охлопкова</h3>
       <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
     </div>
     <div class="dialog-body">
-      <p class="small muted">На основе видеозаписи Елены Анатольевны Охлопковой (<code>IMG_5344.mp4</code>) подготовили 3 варианта текста. После утверждения одного из них сгенерируем готовый ролик, оживив присланное фото:</p>
-      <div class="script-card">
-        <strong>Вариант 1 (~28–30 сек, её живые фразы из видео)</strong>
-        <p style="margin:6px 0 0;">«Приветствую вас, дорогие друзья. Мне очень приятно, что вы нашли мой сайт и зашли на него. Я понимаю, что выбор психолога — это непростой и ответственный момент. В работе я ориентирована на быстрое — в рамках возможного, разумеется — решение вашей проблемы. И самое главное помните: ваши проблемы — это не вы. Всё решаемо. Жду вас на своих консультациях.»</p>
+      <div class="video-player-wrap">
+        <video id="greeting-video" controls playsinline preload="metadata" poster="./assets/img/elena-video-poster.jpg" width="960" height="960">
+          <source src="./assets/video/elena-greeting.mp4" type="video/mp4" />
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
       </div>
-      <div class="script-card">
-        <strong>Вариант 2 (~26–28 сек, структурный экспертный)</strong>
-        <p style="margin:6px 0 0;">«Здравствуйте. Я Елена Анатольевна Охлопкова, практикующий психолог. Мои первые образования — экономическое и юридическое, поэтому я смотрю на ситуацию структурно и без воды. За плечами уже больше ста пятидесяти консультаций и четыре тысячи восемьсот часов профильной подготовки. В работе сочетаю нарративный подход, психоанализ, гештальт и КПТ. Выбирайте удобный формат ниже — буду рада помочь.»</p>
-      </div>
-      <div class="script-card">
-        <strong>Вариант 3 (~18–20 сек, спокойный под заголовок сайта)</strong>
-        <p style="margin:6px 0 0;">«Здравствуйте. Меня зовут Елена Анатольевна Охлопкова. Здесь — спокойная работа с состоянием без лишнего шума, оценок и громких обещаний. Я беру не больше двух-трёх клиентов в день, чтобы по-настоящему вникать в вашу историю. Очно в Омске, онлайн или по переписке — выберите формат, который подходит именно вам.»</p>
+      <p class="small muted video-dialog-note">Практикующий психолог (г. Омск и онлайн, 16+). Если видео откликнулось, выберите удобный формат встречи ниже.</p>
+      <div class="video-dialog-actions">
+        <a class="btn btn-primary btn-sm" href="#booking" data-close-dialog data-jump-tab="live">Записаться на консультацию</a>
       </div>
     </div>
   </dialog>

@@ -746,14 +746,24 @@ dialog::backdrop {
 }
 .dialog-body { padding: 18px 20px 22px; max-height: 78vh; overflow-y: auto; }
 .dialog-body img { width: 100%; height: auto; border-radius: 10px; }
-.script-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
+.dialog-video { max-width: min(560px, calc(100% - 24px)); }
+.video-player-wrap {
   border-radius: 14px;
-  padding: 14px 16px;
-  margin-top: 12px;
-  font-size: 14.5px;
+  overflow: hidden;
+  background: #2c241e;
+  aspect-ratio: 1 / 1;
+  max-height: 62vh;
+  margin: 0 auto;
 }
+.video-player-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #2c241e;
+}
+.video-dialog-note { margin: 12px 0 0; text-align: center; }
+.video-dialog-actions { margin-top: 14px; display: flex; justify-content: center; }
 
 /* Виджет чат-помощника */
 .chat-fab {
