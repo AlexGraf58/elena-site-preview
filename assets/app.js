@@ -506,6 +506,14 @@
       if (chatFab) chatFab.setAttribute('aria-expanded', 'false');
     });
   }
+  if (chatMessages && chatPanel) {
+    chatMessages.addEventListener('click', (e) => {
+      if (e.target.closest('a[href^="#"]')) {
+        chatPanel.classList.remove('open');
+        if (chatFab) chatFab.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   document.querySelectorAll('[data-chat-q]').forEach((b) => {
     b.addEventListener('click', () => {
       const text = b.textContent.trim();
@@ -601,7 +609,11 @@
       if (pNewPanel) pNewPanel.hidden = tab !== 'new';
       if (pOpenPanel) pOpenPanel.hidden = tab !== 'open';
       if (pThreadView) pThreadView.hidden = true;
-      if (pOpenError) pOpenError.hidden = true;
+      if (pOpenError) {
+        pOpenError.hidden = true;
+        pOpenError.classList.remove('visible');
+        pOpenError.textContent = '';
+      }
       activeCode = '';
     };
 
@@ -681,11 +693,16 @@
         if (!code || !threads[code]) {
           if (pOpenError) {
             pOpenError.hidden = false;
+            pOpenError.classList.add('visible');
             pOpenError.textContent = 'Диалог с таким кодом не найден в этом браузере. Проверьте код (в демо-версии обращения сохраняются только на том устройстве, где были созданы).';
           }
           return;
         }
-        if (pOpenError) pOpenError.hidden = true;
+        if (pOpenError) {
+          pOpenError.hidden = true;
+          pOpenError.classList.remove('visible');
+          pOpenError.textContent = '';
+        }
         renderThread(code, threads[code]);
       });
     }
@@ -710,14 +727,40 @@
     }
 
     if (pCopyBtn) {
+      let copyTimer = null;
+      const showCopied = () => {
+        pCopyBtn.textContent = 'Скопировано ✓';
+        if (pCopyHint) pCopyHint.textContent = 'Код скопирован';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          pCopyBtn.textContent = 'Скопировать код';
+        }, 2000);
+      };
+      const fallbackCopy = (text) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      };
       pCopyBtn.addEventListener('click', () => {
         if (!activeCode) return;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(activeCode).then(() => {
-            if (pCopyHint) pCopyHint.textContent = 'Код скопирован';
-          }).catch(() => {
-            if (pCopyHint) pCopyHint.textContent = 'Выделите и скопируйте код вручную';
+          navigator.clipboard.writeText(activeCode).then(showCopied).catch(() => {
+            if (fallbackCopy(activeCode)) showCopied();
+            else if (pCopyHint) pCopyHint.textContent = 'Выделите и скопируйте код вручную';
           });
+        } else if (fallbackCopy(activeCode)) {
+          showCopied();
         } else if (pCopyHint) {
           pCopyHint.textContent = 'Выделите и скопируйте код вручную';
         }
