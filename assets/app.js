@@ -1,12 +1,12 @@
 (function () {
   'use strict';
 
-  // --- Единый блок контактов (заполнить после передачи от Елены Анатольевны Охлопковой — появятся везде автоматически) ---
+  // --- Единый блок контактов Елены Анатольевны Охлопковой ---
   const SITE_CONTACTS = {
-    phone: '',     // например: '+7 913 ...'
-    email: '',     // например: 'name@yandex.ru'
-    telegram: '',  // например: 'https://t.me/username'
-    max: '',       // например: 'https://max.ru/...'
+    phone: '',     // не указан — оставлен пустым
+    email: 'elenaanatolyevnao@yandex.ru',
+    telegram: 'https://t.me/sazon64',
+    max: 'https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do',
   };
 
   document.querySelectorAll('[data-contacts-slot]').forEach((slot) => {
@@ -24,9 +24,7 @@
     if (SITE_CONTACTS.max) {
       items.push(`<a href="${escapeHtml(SITE_CONTACTS.max)}" target="_blank" rel="noopener">MAX</a>`);
     }
-    slot.innerHTML = items.length
-      ? items.join(' · ')
-      : '<em>Прямые контакты (телефон / мессенджеры / email) будут добавлены перед запуском.</em>';
+    if (items.length) slot.innerHTML = items.join(' · ');
   });
 
   // --- Мобильное меню ---
@@ -322,7 +320,10 @@
         if (cabinetsBox) cabinetsBox.hidden = true;
         if (slotWrap) slotWrap.hidden = true;
         if (rulesSummary) {
-          rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата · чек «Мой налог» (НПД) · время согласуется индивидуально в будни 10:00–21:00 МСК. Переписка хранится 12 мес., затем удаляется.`;
+          const extra = state.messenger === 'Закрытый чат на сайте'
+            ? ' Общение идёт по личному коду доступа — без соцсетей и почты.'
+            : '';
+          rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата · чек «Мой налог» (НПД) · время согласуется индивидуально в будни 10:00–21:00 МСК.${extra} Переписка хранится 12 мес., затем удаляется.`;
         }
         if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 3 500 ₽ (демо)';
       }
@@ -417,6 +418,18 @@
     updateSummary();
   }
 
+  // --- Быстрый выбор программы на странице курсов ---
+  const cwProgram = document.getElementById('cw-program');
+  const waitlistSection = document.getElementById('waitlist');
+  document.querySelectorAll('[data-pick-course]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (cwProgram) cwProgram.value = btn.dataset.pickCourse;
+      if (waitlistSection) waitlistSection.scrollIntoView({ behavior: 'smooth' });
+      const nameInput = document.getElementById('cw-name');
+      if (nameInput) setTimeout(() => nameInput.focus(), 400);
+    });
+  });
+
   // --- Форма предзаписи на странице курсов ---
   const courseForm = document.getElementById('course-waitlist-form');
   const courseResult = document.getElementById('course-waitlist-result');
@@ -459,8 +472,11 @@
     if (/суицид|не хочу жить|покончить|самоповреж|насилие прямо|остр(ый|ая|ое)|паническ.*сейчас|кризис/i.test(q)) {
       return 'Если вам или близким сейчас угрожает опасность, онлайн-чат не заменяет экстренную помощь. Позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточный телефон доверия МЧС / скорую помощь.';
     }
+    if (/аноним|приват|без соц|без почт|скрыт|не вид|написать на сайт/i.test(q)) {
+      return 'Вы можете написать психологу напрямую в <strong>закрытый диалог на сайте</strong> — без соцсетей и электронной почты. Сообщения не видны посторонним: вы получите личный код доступа. <a href="#private-contact">Перейти к приватному обращению</a>.';
+    }
     if (/переписк|мессенджер|текст/i.test(q)) {
-      return '<strong>Переписка (3 500 ₽)</strong> — диалог в реальном времени в согласованное окно 2–3 часа (будни, 10:00–21:00 МСК) в Telegram, VK или MAX. Заранее вы присылаете запрос до 3 000 знаков, в конце получаете 3–5 конкретных шагов.';
+      return '<strong>Переписка (3 500 ₽)</strong> — диалог в реальном времени в согласованное окно 2–3 часа (будни, 10:00–21:00 МСК) в Telegram, VK, MAX или <strong>закрытом чате на сайте</strong> (без соцсетей и почты). Заранее вы присылаете запрос до 3 000 знаков, в конце получаете 3–5 конкретных шагов.';
     }
     if (/цен|стоим|пакет|рассроч|оплат/i.test(q)) {
       return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
@@ -506,6 +522,211 @@
       addChat(replyFor(val), 'bot');
       chatInput.value = '';
     });
+  }
+
+  // --- Приватный диалог на сайте по личному коду (без соцсетей и почты) ---
+  const privateDialog = document.getElementById('private-dialog');
+  if (privateDialog) {
+    const STORAGE_KEY = 'elena_private_threads_v1';
+    const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const pTabBtns = privateDialog.querySelectorAll('[data-private-tab]');
+    const pTabsWrap = document.getElementById('private-tabs-wrap');
+    const pNewPanel = document.getElementById('private-panel-new');
+    const pOpenPanel = document.getElementById('private-panel-open');
+    const pThreadView = document.getElementById('private-thread-view');
+    const pNewForm = document.getElementById('private-new-form');
+    const pOpenForm = document.getElementById('private-open-form');
+    const pReplyForm = document.getElementById('private-reply-form');
+    const pAliasInput = document.getElementById('priv-alias');
+    const pTextInput = document.getElementById('priv-text');
+    const pTextCount = document.getElementById('priv-count');
+    const pCodeInput = document.getElementById('priv-code');
+    const pOpenError = document.getElementById('priv-open-error');
+    const pActiveCodeEl = document.getElementById('priv-active-code');
+    const pCopyBtn = document.getElementById('priv-copy-code');
+    const pCopyHint = document.getElementById('priv-copy-hint');
+    const pThreadAliasEl = document.getElementById('priv-thread-alias');
+    const pThreadLog = document.getElementById('private-thread-log');
+    const pReplyInput = document.getElementById('priv-reply-text');
+    const pExitBtn = document.getElementById('priv-exit-thread');
+
+    let activeCode = '';
+
+    const loadThreads = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    };
+
+    const saveThreads = (data) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) { /* ignore quota / privacy mode */ }
+    };
+
+    const genCode = (existing) => {
+      const rand = (n) => {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(n);
+          window.crypto.getRandomValues(buf);
+          return Array.from(buf, (v) => CODE_CHARS[v % CODE_CHARS.length]).join('');
+        }
+        let s = '';
+        for (let i = 0; i < n; i++) s += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+        return s;
+      };
+      let code = '';
+      do {
+        code = `EO-${rand(4)}-${rand(4)}`;
+      } while (existing && existing[code]);
+      return code;
+    };
+
+    const formatTime = () => {
+      try {
+        return new Date().toLocaleString('ru-RU', {
+          day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
+        });
+      } catch (_) {
+        return '';
+      }
+    };
+
+    const setPrivateTab = (tab) => {
+      pTabBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.privateTab === tab)));
+      if (pTabsWrap) pTabsWrap.hidden = false;
+      if (pNewPanel) pNewPanel.hidden = tab !== 'new';
+      if (pOpenPanel) pOpenPanel.hidden = tab !== 'open';
+      if (pThreadView) pThreadView.hidden = true;
+      if (pOpenError) pOpenError.hidden = true;
+      activeCode = '';
+    };
+
+    const renderThread = (code, thread) => {
+      activeCode = code;
+      if (pTabsWrap) pTabsWrap.hidden = true;
+      if (pNewPanel) pNewPanel.hidden = true;
+      if (pOpenPanel) pOpenPanel.hidden = true;
+      if (pThreadView) pThreadView.hidden = false;
+      if (pActiveCodeEl) pActiveCodeEl.textContent = code;
+      if (pThreadAliasEl) pThreadAliasEl.textContent = thread.alias || 'Вы';
+      if (pCopyHint) pCopyHint.textContent = '';
+      if (!pThreadLog) return;
+      pThreadLog.innerHTML = '';
+      (thread.messages || []).forEach((m) => {
+        const div = document.createElement('div');
+        div.className = `private-msg ${m.from === 'client' ? 'client' : 'system'}`;
+        const author = m.from === 'client' ? (thread.alias || 'Вы') : 'Закрытый канал (демо)';
+        div.innerHTML = `<div class="private-msg-meta">${escapeHtml(author)} · ${escapeHtml(m.time || '')}</div><div>${escapeHtml(m.text)}</div>`;
+        pThreadLog.appendChild(div);
+      });
+      pThreadLog.scrollTop = pThreadLog.scrollHeight;
+    };
+
+    pTabBtns.forEach((b) => b.addEventListener('click', () => setPrivateTab(b.dataset.privateTab)));
+
+    document.querySelectorAll('[data-private-start]').forEach((btn) => {
+      btn.addEventListener('click', () => setPrivateTab(btn.dataset.privateStart || 'new'));
+    });
+
+    if (pTextInput && pTextCount) {
+      const syncPrivCount = () => {
+        pTextCount.textContent = `${pTextInput.value.trim().length} / 2 000 зн.`;
+      };
+      pTextInput.addEventListener('input', syncPrivCount);
+      syncPrivCount();
+    }
+
+    if (pNewForm) {
+      pNewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!pNewForm.checkValidity()) {
+          const firstBad = pNewForm.querySelector(':invalid');
+          if (firstBad) firstBad.focus();
+          return;
+        }
+        const threads = loadThreads();
+        const code = genCode(threads);
+        const alias = (pAliasInput?.value || '').trim() || 'Клиент';
+        const text = (pTextInput?.value || '').trim();
+        const now = formatTime();
+        const thread = {
+          alias,
+          createdAt: now,
+          messages: [
+            { from: 'client', text, time: now },
+            {
+              from: 'system',
+              text: 'Обращение сохранено в закрытом диалоге. На этом превью переписка хранится локально в вашем браузере (для проверки механики). На боевом сайте (сервер в РФ, 152-ФЗ) сообщение увидит только Елена Анатольевна Охлопкова, а её ответ появится здесь же по вашему коду. Срок хранения — 12 месяцев.',
+              time: now,
+            },
+          ],
+        };
+        threads[code] = thread;
+        saveThreads(threads);
+        pNewForm.reset();
+        if (pTextCount) pTextCount.textContent = '0 / 2 000 зн.';
+        renderThread(code, thread);
+      });
+    }
+
+    if (pOpenForm) {
+      pOpenForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = (pCodeInput?.value || '').trim().toUpperCase();
+        const threads = loadThreads();
+        if (!code || !threads[code]) {
+          if (pOpenError) {
+            pOpenError.hidden = false;
+            pOpenError.textContent = 'Диалог с таким кодом не найден в этом браузере. Проверьте код (в демо-версии обращения сохраняются только на том устройстве, где были созданы).';
+          }
+          return;
+        }
+        if (pOpenError) pOpenError.hidden = true;
+        renderThread(code, threads[code]);
+      });
+    }
+
+    if (pReplyForm) {
+      pReplyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!activeCode) return;
+        const text = (pReplyInput?.value || '').trim();
+        if (text.length < 2) {
+          if (pReplyInput) pReplyInput.focus();
+          return;
+        }
+        const threads = loadThreads();
+        const thread = threads[activeCode];
+        if (!thread) return;
+        thread.messages.push({ from: 'client', text, time: formatTime() });
+        saveThreads(threads);
+        if (pReplyInput) pReplyInput.value = '';
+        renderThread(activeCode, thread);
+      });
+    }
+
+    if (pCopyBtn) {
+      pCopyBtn.addEventListener('click', () => {
+        if (!activeCode) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(activeCode).then(() => {
+            if (pCopyHint) pCopyHint.textContent = 'Код скопирован';
+          }).catch(() => {
+            if (pCopyHint) pCopyHint.textContent = 'Выделите и скопируйте код вручную';
+          });
+        } else if (pCopyHint) {
+          pCopyHint.textContent = 'Выделите и скопируйте код вручную';
+        }
+      });
+    }
+
+    if (pExitBtn) {
+      pExitBtn.addEventListener('click', () => setPrivateTab('open'));
+    }
   }
 
   function escapeHtml(s) {

@@ -11,7 +11,7 @@
 <body>
   <div class="preview-bar">
     <div class="container">
-      <span>Рабочий макет сайта на проверку · контакты добавим после передачи</span>
+      <span>Рабочий макет сайта на проверку · превью перед переносом на домен .ru</span>
       <div class="preview-bar-links">
         <a href="./index.html">Главная</a>
         <a href="./courses.html">Онлайн-курсы</a>
@@ -37,6 +37,7 @@
           <a href="#booking">Форматы и цены</a>
           <a href="./courses.html">Онлайн-курсы</a>
           <a href="#proof">Отзывы и СМИ</a>
+          <a href="#private-contact">Связаться</a>
           <a href="#faq">Вопросы</a>
         </nav>
 
@@ -52,6 +53,7 @@
         <a href="#booking">Форматы, цены и запись</a>
         <a href="./courses.html">Онлайн-программы</a>
         <a href="#proof">Реальные разборы, отзывы и мои публикации в СМИ</a>
+        <a href="#private-contact">Написать приватно и контакты</a>
         <a href="#faq">Частые вопросы</a>
         <a href="./legal.html">Правовые документы</a>
       </nav>
@@ -360,7 +362,7 @@
           </button>
           <button class="format-tab" type="button" role="tab" data-format-tab="chat" aria-selected="false">
             <strong>2. Переписка 2–3 часа</strong>
-            <span>3 500 ₽ · VK, MAX, Telegram</span>
+            <span>3 500 ₽ · VK, MAX, TG или закрытый чат на сайте</span>
           </button>
         </div>
 
@@ -440,11 +442,12 @@
                 </p>
 
                 <div class="option-group">
-                  <span class="option-label">Удобный мессенджер</span>
+                  <span class="option-label">Удобная площадка для переписки</span>
                   <div class="seg-row">
                     <button class="seg-btn" type="button" data-messenger="Telegram" aria-pressed="true">Telegram</button>
                     <button class="seg-btn" type="button" data-messenger="VK" aria-pressed="false">VK</button>
                     <button class="seg-btn" type="button" data-messenger="MAX" aria-pressed="false">MAX</button>
+                    <button class="seg-btn" type="button" data-messenger="Закрытый чат на сайте" aria-pressed="false">Закрытый чат на сайте<small>без соцсетей и почты</small></button>
                   </div>
                 </div>
 
@@ -490,6 +493,8 @@
                 <option value="Конфликты и манипуляции">Конфликты и манипуляции</option>
                 <option value="Отношения, пары и созависимость">Отношения, пары и созависимость</option>
                 <option value="Одиночество, кризисы и смыслы">Одиночество, кризисы и смыслы</option>
+                <option value="Кризис среднего возраста">Кризис среднего возраста</option>
+                <option value="Пережить развод / расставание">Пережить развод / расставание</option>
                 <option value="Другой запрос (опишу ниже)">Другой запрос (опишу ниже)</option>
               </select>
               <div class="error-msg" id="err-topic"><span role="img" aria-label="Ошибка">⚠</span> Выберите тему запроса.</div>
@@ -523,6 +528,10 @@
 
             <button class="btn btn-primary" type="submit" id="booking-submit-btn">Перейти к оплате · 4 000 ₽ (демо)</button>
             <div class="form-result" id="booking-result" role="status"></div>
+            <p class="small muted private-inline-note">
+              Не хотите писать в соцсети или на почту?
+              <button class="link-btn" type="button" data-open-dialog="private-dialog" data-private-start="new">Откройте закрытый диалог прямо на сайте →</button>
+            </p>
           </form>
         </div>
       </div>
@@ -537,7 +546,7 @@
             <span class="pill-tag">Самостоятельная работа в своём темпе</span>
             <h2>Пошаговые онлайн-программы</h2>
             <p class="muted">
-              Короткие видео и аудио-практики, конспекты и рабочие тетради в PDF с постепенным открытием модулей раз в 2–3 дня — чтобы не «проглатывать» курс за вечер, а реально применять методики. Доступна оплата частями.
+              Четыре программы в разработке: <strong>кризис среднего возраста</strong>, <strong>выгорание</strong>, <strong>личные границы</strong> и <strong>как пережить развод</strong>. Короткие видео и аудио-практики, конспекты и рабочие тетради в PDF с постепенным открытием модулей раз в 2–3 дня. Доступна оплата частями.
             </p>
             <a class="btn btn-sage" href="./courses.html">Смотреть онлайн-программы</a>
           </div>
@@ -685,7 +694,7 @@
           <details class="faq-item">
             <summary>Как проходит консультация по переписке (2–3 часа)?</summary>
             <div class="faq-body">
-              <p>Вы оплачиваете консультацию (<strong>3 500 ₽</strong>), присылаете описание ситуации по анкете из 5 пунктов (до 3 000 знаков), и в согласованное время (будни, 10:00–21:00 МСК) в течение 2–3 часов идёт диалог в реальном времени в Telegram, VK или MAX с уточняющими вопросами и итоговыми 3–5 шагами.</p>
+              <p>Вы оплачиваете консультацию (<strong>3 500 ₽</strong>), присылаете описание ситуации по анкете из 5 пунктов (до 3 000 знаков), и в согласованное время (будни, 10:00–21:00 МСК) в течение 2–3 часов идёт диалог в реальном времени в Telegram, VK, MAX или в <strong>закрытом чате прямо на сайте по личному коду</strong> (без соцсетей и почты) с уточняющими вопросами и итоговыми 3–5 шагами.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -700,6 +709,56 @@
               <p>Это немедицинская помощь: без постановки диагнозов и назначения препаратов. При острых состояниях (суицидальные мысли, самоповреждение, насилие прямо сейчас, психоз) необходимо срочно обратиться к врачу или позвонить <strong>112</strong>.</p>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Приватное обращение без соцсетей и почты + прямые контакты -->
+    <section class="section section-soft" id="private-contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Написать психологу приватно — без соцсетей и почты</h2>
+          <p>Если не хочется оставлять профиль в мессенджерах или электронную почту, задайте вопрос прямо на сайте — обращение не публикуется и не видно посторонним.</p>
+        </div>
+
+        <div class="private-grid">
+          <div class="card private-card">
+            <span class="pill-tag" style="margin-bottom:10px;">Закрытый канал по личному коду</span>
+            <h3>Конфиденциальный диалог прямо на сайте</h3>
+            <p class="muted">
+              После отправки сообщения вы получаете уникальный код доступа (например, <code>EO-7K4M-9P2Q</code>). По нему переписку и ответы Елены Анатольевны Охлопковой видите только вы — без регистрации, соцсетей и email.
+            </p>
+            <p class="small muted">
+              На боевом сайте переписка хранится исключительно на защищённом сервере в РФ (152-ФЗ) и автоматически удаляется через 12 месяцев. В этом превью-макете сообщения сохраняются только локально в вашем браузере для проверки механики.
+            </p>
+            <div class="private-actions">
+              <button class="btn btn-primary" type="button" data-open-dialog="private-dialog" data-private-start="new">Написать приватно на сайте</button>
+              <button class="btn btn-secondary" type="button" data-open-dialog="private-dialog" data-private-start="open">У меня уже есть код диалога</button>
+            </div>
+          </div>
+
+          <div class="card private-card">
+            <span class="pill-tag" style="margin-bottom:10px;">Удобный способ связи</span>
+            <h3>Или свяжитесь напрямую</h3>
+            <p class="muted">Если вам привычнее обычный мессенджер или электронная почта — напишите Елене Анатольевне Охлопковой удобным способом:</p>
+            <ul class="direct-links">
+              <li>
+                <span class="direct-label">Telegram</span>
+                <a href="https://t.me/sazon64" target="_blank" rel="noopener">@sazon64</a>
+              </li>
+              <li>
+                <span class="direct-label">MAX</span>
+                <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">Открыть чат в MAX</a>
+              </li>
+              <li>
+                <span class="direct-label">Email</span>
+                <a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a>
+              </li>
+            </ul>
+            <p class="small muted" style="margin-top:auto;margin-bottom:0;">
+              В экстренной ситуации (острый кризис, угроза жизни и здоровью) звоните <strong>112</strong>.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -724,7 +783,7 @@
         <div>
           <strong style="color:#fff;">Контакты и площадки</strong>
           <p style="margin-top:8px;line-height:1.8;color:#d6c8b8;">
-            <span data-contacts-slot><em>Прямые контакты (телефон / мессенджеры / email) будут добавлены перед запуском.</em></span><br />
+            <span data-contacts-slot><a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a> · <a href="https://t.me/sazon64" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">MAX</a></span><br />
             <a href="https://vk.ru/elenaanatolyevnao" target="_blank" rel="noopener">Личный блог ВК</a> · <a href="https://vk.ru/psyholog_ohlopkova" target="_blank" rel="noopener">Группа ВК</a><br />
             <a href="https://www.b17.ru/ohlopkova_elena/" target="_blank" rel="noopener">B17.ru</a> · <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener">Дзен</a>
           </p>
@@ -769,6 +828,83 @@
     </div>
   </dialog>
 
+  <!-- Диалог: приватное обращение без соцсетей и почты -->
+  <dialog id="private-dialog" class="dialog-private" closedby="any" aria-labelledby="private-dialog-title">
+    <div class="dialog-head">
+      <h3 id="private-dialog-title">Приватный диалог с психологом</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="private-tabs" id="private-tabs-wrap" role="tablist" aria-label="Режим приватного диалога">
+        <button class="private-tab" type="button" role="tab" data-private-tab="new" aria-selected="true">Новое обращение</button>
+        <button class="private-tab" type="button" role="tab" data-private-tab="open" aria-selected="false">Открыть по коду</button>
+      </div>
+
+      <div id="private-panel-new">
+        <p class="small muted">Обращение не публикуется и не видно другим посетителям сайта. Почта и соцсети не требуются — сохраните личный код, который появится после отправки.</p>
+        <form id="private-new-form" novalidate>
+          <div class="field">
+            <label for="priv-alias">Имя или псевдоним <span class="req-mark" aria-hidden="true">*</span></label>
+            <input id="priv-alias" type="text" required maxlength="60" placeholder="Как к вам обращаться" data-error="err-priv-alias" />
+            <div class="error-msg" id="err-priv-alias"><span role="img" aria-label="Ошибка">⚠</span> Укажите имя или псевдоним.</div>
+          </div>
+          <div class="field">
+            <label for="priv-text">Ваше сообщение <span class="req-mark" aria-hidden="true">*</span></label>
+            <textarea id="priv-text" required minlength="10" maxlength="2000" placeholder="Опишите вопрос или ситуацию — сообщение увидит только психолог (минимум 10 знаков)" data-error="err-priv-text"></textarea>
+            <div class="field-hint">
+              <span><strong>152-ФЗ:</strong> не указывайте паспортные данные, диагнозы и ФИО третьих лиц.</span>
+              <span id="priv-count">0 / 2 000 зн.</span>
+            </div>
+            <div class="error-msg" id="err-priv-text"><span role="img" aria-label="Ошибка">⚠</span> Напишите хотя бы 10 знаков.</div>
+          </div>
+          <label class="check-row">
+            <input id="priv-pdn" type="checkbox" required data-error="err-priv-pdn" />
+            <span>Даю согласие на обработку персональных данных в соответствии с <a href="./legal.html#privacy" target="_blank">Политикой обработки ПДн (152-ФЗ)</a>.</span>
+          </label>
+          <div class="error-msg" id="err-priv-pdn"><span role="img" aria-label="Ошибка">⚠</span> Необходимо согласие на обработку ПДн.</div>
+          <div class="notice-box" style="margin:12px 0;">
+            В остром кризисе (суицидальные мысли, самоповреждение, насилие прямо сейчас, психоз) переписка не заменяет срочную помощь — звоните <strong>112</strong>.
+          </div>
+          <button class="btn btn-primary" type="submit">Отправить приватно и получить код</button>
+        </form>
+      </div>
+
+      <div id="private-panel-open" hidden>
+        <p class="small muted">Введите личный код доступа (например, <code>EO-7K4M-9P2Q</code>), чтобы посмотреть ваш закрытый диалог и продолжить переписку.</p>
+        <form id="private-open-form" novalidate>
+          <div class="field">
+            <label for="priv-code">Личный код диалога <span class="req-mark" aria-hidden="true">*</span></label>
+            <input id="priv-code" type="text" required autocomplete="off" placeholder="EO-XXXX-XXXX" />
+          </div>
+          <div class="error-msg" id="priv-open-error" style="display:block;" hidden></div>
+          <button class="btn btn-primary" type="submit">Открыть закрытый диалог</button>
+        </form>
+      </div>
+
+      <div id="private-thread-view" hidden>
+        <div class="private-code-box">
+          <div>
+            <span class="small muted" style="display:block;">Ваш личный код доступа — сохраните его:</span>
+            <strong id="priv-active-code">EO-XXXX-XXXX</strong>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <button class="btn btn-secondary btn-sm" type="button" id="priv-copy-code">Скопировать код</button>
+            <span class="small muted" id="priv-copy-hint" role="status"></span>
+          </div>
+        </div>
+        <p class="small muted" style="margin:10px 0 8px;">Участник: <strong id="priv-thread-alias">Вы</strong> · Переписка скрыта от посторонних.</p>
+        <div class="private-thread-log" id="private-thread-log" aria-live="polite"></div>
+        <form id="private-reply-form" class="private-reply-form" novalidate>
+          <textarea id="priv-reply-text" maxlength="2000" placeholder="Дописать сообщение в этот же закрытый диалог…" aria-label="Новое сообщение"></textarea>
+          <div class="private-actions" style="justify-content:space-between;align-items:center;">
+            <button class="btn btn-primary btn-sm" type="submit">Отправить сообщение</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="priv-exit-thread">Скрыть переписку</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Чат-помощник -->
   <button class="chat-fab" id="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">Помощник</button>
   <aside class="chat-panel" id="chat-panel" aria-label="Чат-помощник">
@@ -782,6 +918,7 @@
     <div class="chat-quick">
       <button type="button" data-chat-q="цены и рассрочка">Цены и рассрочка</button>
       <button type="button" data-chat-q="переписка 2-3 часа">Переписка 2–3 часа</button>
+      <button type="button" data-chat-q="приватно без соцсетей">Написать без соцсетей</button>
       <button type="button" data-chat-q="отмена и бронь">Отмена и бронь</button>
       <button type="button" data-chat-q="адреса в Омске">Адреса в Омске</button>
       <button type="button" data-chat-q="кризис">Острый кризис</button>
