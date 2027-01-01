@@ -3,10 +3,19 @@
 
   // --- Единый блок контактов Елены Анатольевны Охлопковой ---
   const SITE_CONTACTS = {
-    phone: '',     // не указан — оставлен пустым
+    phone: '',     // отложен на более поздний этап — оставлен пустым
     email: 'elenaanatolyevnao@yandex.ru',
     telegram: 'https://t.me/sazon64',
     max: 'https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do',
+  };
+
+  // --- Единый конфиг интеграций Волны 2 (S-13 / S-21: заполняется на боевом .ru после РКН) ---
+  window.SITE_INTEGRATIONS = window.SITE_INTEGRATIONS || {
+    emailService: 'Dashamail', // резерв: UniSender
+    emailFormAction: '',
+    senlerUrl: '',
+    maxBotUrl: '',
+    tgBotUrl: '',
   };
 
   document.querySelectorAll('[data-contacts-slot]').forEach((slot) => {
@@ -524,9 +533,44 @@
       }
       const name = (document.getElementById('co-name')?.value || '').trim();
       const tariff = tariffSelect?.value || '';
-      orderResult.innerHTML = `<strong>Заявка проверена (демо-режим)</strong><br />${escapeHtml(name)}, выбран тариф «${escapeHtml(tariff)}». На боевом сайте здесь откроется оплата <code>Prodamus</code> (карта РФ / СБП / Долями / Сплит) с авточеком «Мой налог» и выдачей доступа в личный кабинет.`;
+      orderResult.innerHTML = `<strong>Заявка проверена (демо-режим)</strong><br />${escapeHtml(name)}, выбран тариф «${escapeHtml(tariff)}». На боевом сайте здесь откроется оплата <code>Prodamus</code> (карта РФ / СБП / Долями / Сплит) с авточеком «Мой налог» и автовыдачей доступа в личный кабинет <strong>Skillspace</strong>.`;
       orderResult.classList.add('visible');
       window.trackGoal('course_order_demo', { tariff });
+    });
+  }
+
+  // --- Форма заказа PDF-справочника «Спокойное "нет"» (1 490 ₽, Skillspace + Вариант Б) ---
+  const pdfSafetyForm = document.getElementById('pdf-safety-form');
+  const pdfBuyBlock = document.getElementById('pdf-buy-block');
+  const pdfCrisisCard = document.getElementById('pdf-crisis-card');
+  const pdfOrderForm = document.getElementById('pdf-order-form');
+  const pdfOrderResult = document.getElementById('pdf-order-result');
+
+  if (pdfSafetyForm && pdfBuyBlock && pdfCrisisCard) {
+    pdfSafetyForm.addEventListener('change', () => {
+      const val = pdfSafetyForm.querySelector('input[name="pdf_acute"]:checked')?.value;
+      if (val === 'yes') {
+        pdfBuyBlock.hidden = true;
+        pdfCrisisCard.hidden = false;
+      } else if (val === 'no') {
+        pdfBuyBlock.hidden = false;
+        pdfCrisisCard.hidden = true;
+      }
+    });
+  }
+
+  if (pdfOrderForm && pdfOrderResult) {
+    pdfOrderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pdfOrderForm.checkValidity()) {
+        const firstBad = pdfOrderForm.querySelector(':invalid');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      const name = (document.getElementById('pdf-name')?.value || '').trim();
+      pdfOrderResult.innerHTML = `<strong>Заявка на PDF проверена (демо-режим)</strong><br />${escapeHtml(name)}, на боевом сайте откроется оплата <code>Prodamus «Старт»</code> на <strong>1 490 ₽</strong> (карта РФ / СБП) с авточеком «Мой налог», выдачей 2 PDF (Mobile 29 стр. + A4 16 стр.) в <strong>Skillspace</strong> и промокодом Вариант Б на 14 дней.`;
+      pdfOrderResult.classList.add('visible');
+      window.trackGoal('pdf_order_demo', { product: 'spokoinoe-net' });
     });
   }
 
