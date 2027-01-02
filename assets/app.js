@@ -3,7 +3,7 @@
 
   // --- Единый блок контактов Елены Анатольевны Охлопковой ---
   const SITE_CONTACTS = {
-    phone: '',     // отложен на более поздний этап — оставлен пустым
+    phone: '+7 913 633-85-33',
     email: 'elenaanatolyevnao@yandex.ru',
     telegram: 'https://t.me/sazon64',
     max: 'https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do',
@@ -22,16 +22,16 @@
     const items = [];
     if (SITE_CONTACTS.phone) {
       const cleanTel = SITE_CONTACTS.phone.replace(/[^\d+]/g, '');
-      items.push(`<a href="tel:${escapeHtml(cleanTel)}">${escapeHtml(SITE_CONTACTS.phone)}</a>`);
+      items.push(`<a href="tel:${escapeHtml(cleanTel)}" data-goal="click_phone">${escapeHtml(SITE_CONTACTS.phone)}</a>`);
     }
     if (SITE_CONTACTS.email) {
-      items.push(`<a href="mailto:${escapeHtml(SITE_CONTACTS.email)}">${escapeHtml(SITE_CONTACTS.email)}</a>`);
+      items.push(`<a href="mailto:${escapeHtml(SITE_CONTACTS.email)}" data-goal="contact_click">${escapeHtml(SITE_CONTACTS.email)}</a>`);
     }
     if (SITE_CONTACTS.telegram) {
-      items.push(`<a href="${escapeHtml(SITE_CONTACTS.telegram)}" target="_blank" rel="noopener">Telegram</a>`);
+      items.push(`<a href="${escapeHtml(SITE_CONTACTS.telegram)}" target="_blank" rel="noopener" data-goal="contact_click">Telegram</a>`);
     }
     if (SITE_CONTACTS.max) {
-      items.push(`<a href="${escapeHtml(SITE_CONTACTS.max)}" target="_blank" rel="noopener">MAX</a>`);
+      items.push(`<a href="${escapeHtml(SITE_CONTACTS.max)}" target="_blank" rel="noopener" data-goal="contact_click">MAX</a>`);
     }
     if (items.length) slot.innerHTML = items.join(' · ');
   });
@@ -84,7 +84,21 @@
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-goal]');
-    if (el) window.trackGoal(el.dataset.goal, { label: (el.textContent || '').trim().slice(0, 60) });
+    if (el) {
+      window.trackGoal(el.dataset.goal, { label: (el.textContent || '').trim().slice(0, 60) });
+      return;
+    }
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:')) {
+      window.trackGoal('click_phone', { href });
+    } else if (
+      href.startsWith('mailto:') ||
+      /t\.me\/sazon64|max\.ru\/|vk\.ru\/psyholog_ohlopkova/i.test(href)
+    ) {
+      window.trackGoal('contact_click', { href });
+    }
   });
 
   // --- Уведомление о cookie (152-ФЗ) ---
@@ -179,6 +193,8 @@
 
   document.querySelectorAll('form input, form select, form textarea').forEach((el) => {
     el.setAttribute('aria-invalid', 'false');
+    // Защита приватности в Вебвизоре Яндекс.Метрики (152-ФЗ)
+    el.classList.add('ym-disable-keys');
   });
 
   document.addEventListener('blur', (e) => {
@@ -349,9 +365,9 @@
         if (slotWrap) slotWrap.hidden = false;
         if (rulesSummary) {
           if (state.mode === 'offline' || state.mode === 'pair') {
-            rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата до фиксации слота · чек «Мой налог» (НПД) · при неявке на очную встречу удерживается бронь кабинета <strong>1 500 ₽</strong> (фактический расход, ст. 32 ЗоЗПП). Кабинет из 5 адресов назначает Елена Анатольевна Охлопкова после записи.`;
+            rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата до фиксации слота · чек «Мой налог» · бесплатный перенос/отмена за <strong>48 часов</strong>. При отмене менее чем за 48 ч. или неявке удерживается фактический расход на бронь кабинета (ориентир — от <strong>1 500 ₽</strong>, ст. 32 ЗоЗПП); при ожидании 20 мин без предупреждения слот считается предоставленным. Возврат остатка — банковским переводом на карту оплаты до 10 дней. Кабинет из 5 адресов назначает Елена Анатольевна Охлопкова после записи.`;
           } else {
-            rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата до фиксации слота · чек «Мой налог» (НПД) · перенос за 24 ч бесплатно. Для пакетов 5/10 встреч при досрочном отказе возвращается остаток по пакетной цене.`;
+            rulesSummary.innerHTML = `<strong>Перед оплатой:</strong> 100% предоплата до фиксации слота · чек «Мой налог» · бесплатный перенос/отмена за <strong>48 часов</strong>. Если для онлайн-встречи арендован кабинет, при отмене менее чем за 48 ч. или неявке удерживается фактический расход на бронь (ориентир — от <strong>1 500 ₽</strong>, ст. 32 ЗоЗПП); при ожидании 20 мин без предупреждения слот считается предоставленным. Возврат остатка — банковским переводом на карту оплаты до 10 дней.`;
           }
         }
         if (submitBtn) submitBtn.textContent = `Перейти к оплате · ${fmt(total)} (демо)`;
@@ -364,7 +380,7 @@
         if (cabinetsBox) cabinetsBox.hidden = true;
         if (slotWrap) slotWrap.hidden = true;
         if (rulesSummary) {
-          rulesSummary.innerHTML = '<strong>Перед оплатой:</strong> 100% предоплата · чек «Мой налог» (НПД) · время согласуется индивидуально в будни 10:00–21:00 МСК (13:00–00:00 Омск). Переписка хранится 12 мес., затем удаляется.';
+          rulesSummary.innerHTML = '<strong>Перед оплатой:</strong> 100% предоплата · чек «Мой налог» · бесплатная отмена за 24 ч., возврат банковским переводом на карту оплаты · время согласуется в будни 10:00–21:00 МСК (13:00–00:00 Омск). Переписка хранится 12 мес., затем удаляется.';
         }
         if (submitBtn) submitBtn.textContent = 'Перейти к оплате · 3 500 ₽ (демо)';
       }
@@ -539,7 +555,7 @@
     });
   }
 
-  // --- Форма заказа PDF-справочника «Спокойное "нет"» (1 490 ₽, Skillspace + Вариант Б) ---
+  // --- Форма заказа PDF-справочника «Спокойное "нет"» (1 490 ₽, Skillspace + промокод 14 дн.) ---
   const pdfSafetyForm = document.getElementById('pdf-safety-form');
   const pdfBuyBlock = document.getElementById('pdf-buy-block');
   const pdfCrisisCard = document.getElementById('pdf-crisis-card');
@@ -568,7 +584,7 @@
         return;
       }
       const name = (document.getElementById('pdf-name')?.value || '').trim();
-      pdfOrderResult.innerHTML = `<strong>Заявка на PDF проверена (демо-режим)</strong><br />${escapeHtml(name)}, на боевом сайте откроется оплата <code>Prodamus «Старт»</code> на <strong>1 490 ₽</strong> (карта РФ / СБП) с авточеком «Мой налог», выдачей 2 PDF (Mobile 29 стр. + A4 16 стр.) в <strong>Skillspace</strong> и промокодом Вариант Б на 14 дней.`;
+      pdfOrderResult.innerHTML = `<strong>Заявка на PDF проверена (демо-режим)</strong><br />${escapeHtml(name)}, на боевом сайте откроется оплата <code>Prodamus «Старт»</code> на <strong>1 490 ₽</strong> (карта РФ / СБП) с авточеком «Мой налог», выдачей 2 PDF (Mobile 29 стр. + A4 16 стр.) в <strong>Skillspace</strong> и промокодом на доплату 3 000 ₽ до практикума «Личные границы» в течение 14 дней.`;
       pdfOrderResult.classList.add('visible');
       window.trackGoal('pdf_order_demo', { product: 'spokoinoe-net' });
     });
@@ -596,8 +612,8 @@
     if (/суицид|не хочу жить|покончить|самоповреж|насилие прямо|остр(ый|ая|ое)|паническ.*сейчас|кризис/i.test(q)) {
       return 'Если вам или близким сейчас угрожает опасность, онлайн-чат не заменяет экстренную помощь. Позвоните <strong>112</strong> (единый номер экстренных служб) или на круглосуточный телефон доверия МЧС / скорую помощь.';
     }
-    if (/связ|контакт|написат|почт|телеграм|tg|max|вк|vk|уточнит/i.test(q)) {
-      return 'Уточнить запрос до оплаты или связаться напрямую можно через <a href="https://t.me/sazon64" target="_blank" rel="noopener">Telegram (@sazon64)</a>, <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">MAX</a>, <a href="https://vk.ru/psyholog_ohlopkova" target="_blank" rel="noopener">ВКонтакте</a> или <a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a>. <a href="#contacts">Все контакты</a>.';
+    if (/связ|контакт|написат|почт|телефон|звон|телеграм|tg|max|вк|vk|уточнит/i.test(q)) {
+      return 'Позвонить: <a href="tel:+79136338533">+7 913 633-85-33</a>. Написать напрямую или уточнить запрос до оплаты: <a href="https://t.me/sazon64" target="_blank" rel="noopener">Telegram (@sazon64)</a>, <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">MAX</a>, <a href="https://vk.ru/psyholog_ohlopkova" target="_blank" rel="noopener">ВКонтакте</a> или <a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a>.';
     }
     if (/переписк|мессенджер|текст/i.test(q)) {
       return '<strong>Переписка (3 500 ₽)</strong> — диалог в реальном времени в согласованное окно 2–3 часа (будни, 10:00–21:00 МСК / 13:00–00:00 Омск) в Telegram, VK или MAX. Заранее вы присылаете запрос до 3 000 знаков, в конце получаете 3–5 конкретных шагов.';
@@ -606,7 +622,7 @@
       return 'Онлайн: 4 000 ₽ (60 мин) / 5 000 ₽ (90 мин). Очно Омск: 5 000 / 6 000 ₽. Парная: 6 000 / 7 000 ₽. Переписка 2–3 ч.: 3 500 ₽. Пакеты 5 и 10 встреч — <strong>скидка 25%</strong>, возможна оплата частями.';
     }
     if (/отмен|перенос|неявк|возврат|брон/i.test(q)) {
-      return '100% предоплата фиксирует слот и выдаётся чек «Мой налог». При неявке на очную встречу удерживается фактический расход — бронь кабинета <strong>1 500 ₽</strong> (ст. 32 ЗоЗПП). По пакетам при отказе возвращается остаток по пакетной цене.';
+      return '100% предоплата фиксирует слот и выдаётся чек «Мой налог». Бесплатный перенос очной или онлайн-встречи из арендуемого кабинета — за <strong>48 часов</strong> (переписки — за 24 ч.). При поздней отмене или неявке удерживается фактический расход на бронь кабинета (ориентир — от <strong>1 500 ₽</strong>, ст. 32 ЗоЗПП); при ожидании 20 мин без предупреждения слот считается предоставленным. Возврат остатка — банковским переводом на карту оплаты до 10 дней.';
     }
     if (/адрес|кабинет|омск/i.test(q)) {
       return 'В Омске доступны 5 кабинетов (пр. Карла Маркса 18/10 и 24, ул. Орджоникидзе 48, ул. Красногвардейская 45, ул. Герцена 19). Конкретный адрес назначает Елена Анатольевна Охлопкова после записи.';

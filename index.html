@@ -7,6 +7,8 @@
   <title>Психолог Елена Анатольевна Охлопкова — Омск и онлайн, 16+</title>
   <meta name="description" content="Спокойное психологическое консультирование (16+): очно в Омске, онлайн, переписка 2–3 часа, пакеты со скидкой 25% и онлайн-практикумы самопомощи." />
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="icon" sizes="120x120" type="image/png" href="./assets/img/favicon-120.png" />
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Психолог Елена Анатольевна Охлопкова" />
@@ -24,6 +26,7 @@
         "@id": "#elena-ohlopkova",
         "name": "Охлопкова Елена Анатольевна",
         "jobTitle": "Психолог",
+        "telephone": "+7-913-633-85-33",
         "description": "Психолог (16+): индивидуальные и парные консультации очно в Омске и онлайн, консультации по переписке и онлайн-практикумы самопомощи.",
         "email": "mailto:elenaanatolyevnao@yandex.ru",
         "address": {
@@ -58,6 +61,7 @@
         "@id": "#service",
         "name": "Психолог Елена Анатольевна Охлопкова",
         "provider": { "@id": "#elena-ohlopkova" },
+        "telephone": "+7-913-633-85-33",
         "areaServed": ["Омск", "Российская Федерация"],
         "priceRange": "3500–7000 RUB",
         "hasOfferCatalog": {
@@ -125,7 +129,7 @@
           <a href="./courses/">Практикумы</a>
           <a href="./tests/">Тесты</a>
           <a href="./blog/">Блог</a>
-          <a href="#contacts">Контакты</a>
+          <a href="./kontakty/">Контакты</a>
         </nav>
 
         <div class="header-actions">
@@ -143,7 +147,10 @@
         <a href="./tests/">Тесты саморефлексии (2 мин)</a>
         <a href="./blog/">Блог и практические разборы</a>
         <a href="#proof">Реальные разборы, отзывы и публикации в СМИ</a>
-        <a href="#contacts">Связаться напрямую</a>
+        <a href="./o-psihologe/">О психологе и дипломы</a>
+        <a href="./ceny/">Цены и условия</a>
+        <a href="./otzyvy/">Отзывы (21 на B17)</a>
+        <a href="./kontakty/">Контакты</a>
         <a href="#faq">Частые вопросы</a>
         <a href="./legal/">Правовые документы</a>
       </nav>
@@ -155,15 +162,19 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill-tag">Очно в Омске · онлайн · 16+</span>
-          <h1>Спокойная работа с состоянием без лишнего шума</h1>
+          <h1>
+            <span class="hero-eyebrow">Психолог · очно в Омске и онлайн · 16+</span>
+            <span class="hero-title-main">Ясность вместо внутреннего шума: спокойная работа с понятными шагами</span>
+          </h1>
           <p class="lead">
             Бережное и структурное психологическое консультирование без оценок, эзотерики и шаблонных советов. Вместе разбираем, что происходит, и находим понятные рабочие шаги.
           </p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#booking" data-jump-tab="live" data-goal="hero_book_live">Записаться на консультацию</a>
-            <button class="btn btn-secondary" type="button" data-jump-tab="chat" data-goal="hero_book_chat">Консультация по переписке</button>
+            <a class="btn btn-primary hero-cta-desktop-only" href="#booking" data-jump-tab="live" data-goal="hero_book_live">Записаться на консультацию</a>
+            <button class="btn btn-secondary hero-cta-desktop-only" type="button" data-jump-tab="chat" data-goal="hero_book_chat">Консультация по переписке</button>
+            <a class="btn btn-primary hero-cta-mobile-only" href="#booking" data-jump-tab="live" data-goal="hero_book_live">Записаться</a>
+            <a class="btn btn-secondary hero-cta-mobile-only" href="./tests/">Пройти тест</a>
           </div>
 
           <button class="video-teaser" type="button" data-open-dialog="video-dialog">
@@ -231,10 +242,13 @@
               В работе соединяю нарративную практику, КПТ-инструменты, психоаналитический взгляд, транзактный анализ, гештальт и краткосрочное консультирование — без навязывания советов и жёстких рамок. Также есть опыт интеграции психологии в рабочие процессы (помощь с выгоранием и профессиональными ориентирами).
             </p>
 
-            <div class="boundaries-box">
+            <div class="boundaries-box legal-full-desktop">
               <strong>Возраст и важные границы (немедицинский формат):</strong>
               я работаю с возрастом <strong>16+</strong> (для подростков 16–17 лет требуется письменное согласие родителя или законного представителя). Консультирование не является медицинской услугой, постановкой диагноза или назначением препаратов. При острых состояниях (суицидальные мысли, самоповреждение, насилие прямо сейчас, психоз, тяжёлое депрессивное состояние) нужна срочная помощь врача или экстренная служба <strong>112</strong>.
             </div>
+            <p class="legal-compact-mobile">
+              16+, немедицинский формат; в острой ситуации звоните <strong>112</strong> · <a href="./legal/">Правовые документы</a>
+            </p>
           </div>
         </div>
 
@@ -331,8 +345,46 @@
       </div>
     </section>
 
+    <!-- Отзывы клиентов (подняты сразу после «Обо мне и дипломы») -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Отзывы клиентов (с B17.ru)</h2>
+          <p>Независимые отзывы на профильной площадке B17.ru — приведены дословно.</p>
+        </div>
+
+        <div class="b17-trust-bar">
+          <span class="b17-badge">B17.ru · Клуб-100 · 21 реальный отзыв на независимой площадке</span>
+          <a class="btn btn-primary btn-sm" href="https://www.b17.ru/ohlopkova_elena/#otzyvy" target="_blank" rel="noopener">Открыть все 21 отзыв →</a>
+        </div>
+
+        <div class="cards-3" style="margin-bottom:24px;">
+          <article class="card">
+            <p class="quote-text-full">«Хочу поблагодарить Елену Анатольевну за её деликатную и профессиональную поддержку в трудный период моей жизни. Она помогла мне выйти из послеродовой депрессии мягко и бережно. Благодаря её помощи, я снова чувствую себя уверенно и готова рекомендовать её как отличного специалиста!»</p>
+            <p class="quote-author">Юлия · B17.ru #1307983</p>
+          </article>
+          <article class="card">
+            <p class="quote-text-full">«Бывают моменты, когда внутри гаснет свет и ты теряешь ориентиры. Я обратилась к психологу с тяжелым выгоранием и ощущением, что потеряла саму себя. С первой встречи я почувствовала искреннюю поддержку и бережное отношение. Здесь вас действительно слышат. Удивительно, как мягкость психолога сочетается с четким, профессиональным подходом. У специалиста заведена целая папка обо мне, есть ясный план работы, поэтому на сессиях чувствуешь себя в безопасности. Атмосфера бережная, но в то же время рабочая и структурированная. Динамику я увидела уже после 3 встреч. Моя жизнь меняется: я уверенно защищаю свои границы, а на работе пошли вверх продажи. Я возвращаюсь к себе, продолжаю работу и это бесценно. Очень рекомендую специалиста.»</p>
+            <p class="quote-author">Татьяна · B17.ru #1340292</p>
+          </article>
+          <article class="card">
+            <p class="quote-text-full">«Хочу от всей души поблагодарить Елену Анатольевну за помощь в очень трудный для нашей семьи период. Обратились с дочерью, у которой были суицидальные мысли. С первого же контакта почувствовали себя в безопасности — без осуждения, с чётким пониманием, как действовать. Специалист работал не только с ребёнком, но и помог нам, родителям, понять, как правильно поддерживать дочь и что говорить. Очень понравился структурированный подход: мы не просто говорили, а разбирали конкретные ситуации и искали пути решения. Елена Анатольевна, мы благодарны Вам за профессионализм, такт и человеческое участие. Сейчас дочь чувствует себя значительно лучше, и мы продолжаем работу. Рекомендую тем, кто оказался в похожей ситуации и ищет грамотного и бережного специалиста».</p>
+            <p class="quote-author">Евгения · B17.ru #1380408</p>
+          </article>
+        </div>
+        <div class="reviews-footer" style="margin:0;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-secondary btn-sm" href="https://www.b17.ru/ohlopkova_elena/#otzyvy" target="_blank" rel="noopener">Читать остальные отзывы на B17.ru →</a>
+            <a class="btn btn-sage btn-sm" href="./otzyvy/">Страница отзывов и разборов</a>
+          </div>
+          <span class="small muted legal-full-desktop">Отзывы отражают личный опыт клиентов. Психологическое консультирование не заменяет врача; в острой ситуации звоните <strong>112</strong>.</span>
+          <span class="legal-compact-mobile" style="margin:0;">Личный опыт клиентов · 112 · <a href="./legal/">Документы</a></span>
+        </div>
+      </div>
+    </section>
+
     <!-- Каталог запросов и методик (9 тем + внутренние ссылки на практикумы) -->
-    <section class="section" id="topics">
+    <section class="section section-soft" id="topics">
       <div class="container">
         <div class="section-head">
           <h2>С какими запросами работаю</h2>
@@ -602,7 +654,7 @@
                     <li>ул. Красногвардейская, 45</li>
                     <li>ул. Герцена, 19</li>
                   </ul>
-                  <span class="muted">При неявке на очную встречу удерживается бронь кабинета 1 500 ₽ (фактический расход аренды, ст. 32 ЗоЗПП).</span>
+                  <span class="muted">Бесплатный перенос очной или онлайн-встречи из арендуемого кабинета — за 48 ч. При поздней отмене или неявке удерживается фактический расход на бронь (ориентир — от 1 500 ₽, ст. 32 ЗоЗПП); возврат остатка — банковским переводом на карту оплаты.</span>
                 </div>
 
                 <div class="option-group" id="slot-picker-wrap">
@@ -710,8 +762,8 @@
             </div>
 
             <label class="check-row">
-              <input id="chk-pdn" type="checkbox" required data-error="err-pdn" />
-              <span>Я даю согласие на обработку персональных данных в соответствии с <a href="./legal/#privacy" target="_blank" rel="noopener">Политикой обработки ПДн (152-ФЗ)</a>.</span>
+              <input id="chk-pdn" class="ym-disable-keys" type="checkbox" required data-error="err-pdn" />
+              <span>Я даю <a href="./legal/soglasie-pdn/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> (<a href="./legal/#privacy" target="_blank" rel="noopener">Политика ПДн</a>).</span>
             </label>
             <div class="error-msg" id="err-pdn"><span role="img" aria-label="Ошибка">⚠</span> Необходимо согласие на обработку персональных данных.</div>
 
@@ -822,29 +874,6 @@
         </div>
 
         <div class="section-head">
-          <h2>Отзывы клиентов (с B17.ru)</h2>
-          <p>Реальные отзывы, опубликованные в профиле Елены Анатольевны Охлопковой на B17.ru (приведены дословно).</p>
-        </div>
-        <div class="cards-3" style="margin-bottom:28px;">
-          <article class="card">
-            <p class="quote-text-full">«Хочу поблагодарить Елену Анатольевну за её деликатную и профессиональную поддержку в трудный период моей жизни. Она помогла мне выйти из послеродовой депрессии мягко и бережно. Благодаря её помощи, я снова чувствую себя уверенно и готова рекомендовать её как отличного специалиста!»</p>
-            <p class="quote-author">Юлия · B17.ru #1307983</p>
-          </article>
-          <article class="card">
-            <p class="quote-text-full">«Бывают моменты, когда внутри гаснет свет и ты теряешь ориентиры. Я обратилась к психологу с тяжелым выгоранием и ощущением, что потеряла саму себя. С первой встречи я почувствовала искреннюю поддержку и бережное отношение. Здесь вас действительно слышат. Удивительно, как мягкость психолога сочетается с четким, профессиональным подходом. У специалиста заведена целая папка обо мне, есть ясный план работы, поэтому на сессиях чувствуешь себя в безопасности. Атмосфера бережная, но в то же время рабочая и структурированная. Динамику я увидела уже после 3 встреч. Моя жизнь меняется: я уверенно защищаю свои границы, а на работе пошли вверх продажи. Я возвращаюсь к себе, продолжаю работу и это бесценно. Очень рекомендую специалиста.»</p>
-            <p class="quote-author">Татьяна · B17.ru #1340292</p>
-          </article>
-          <article class="card">
-            <p class="quote-text-full">«Хочу от всей души поблагодарить Елену Анатольевну за помощь в очень трудный для нашей семьи период. Обратились с дочерью, у которой были суицидальные мысли. С первого же контакта почувствовали себя в безопасности — без осуждения, с чётким пониманием, как действовать. Специалист работал не только с ребёнком, но и помог нам, родителям, понять, как правильно поддерживать дочь и что говорить. Очень понравился структурированный подход: мы не просто говорили, а разбирали конкретные ситуации и искали пути решения. Елена Анатольевна, мы благодарны Вам за профессионализм, такт и человеческое участие. Сейчас дочь чувствует себя значительно лучше, и мы продолжаем работу. Рекомендую тем, кто оказался в похожей ситуации и ищет грамотного и бережного специалиста».</p>
-            <p class="quote-author">Евгения · B17.ru #1380408</p>
-          </article>
-        </div>
-        <div class="reviews-footer">
-          <a class="btn btn-secondary btn-sm" href="https://www.b17.ru/ohlopkova_elena/#otzyvy" target="_blank" rel="noopener">Читать остальные отзывы на B17.ru →</a>
-          <span class="small muted">Отзывы отражают личный опыт клиентов. Психологическое консультирование не заменяет врача; в острой ситуации звоните <strong>112</strong>.</span>
-        </div>
-
-        <div class="section-head">
           <h2>Мои публикации и комментарии в СМИ</h2>
           <p>Экспертные материалы и комментарии Елены Анатольевны Охлопковой в российских изданиях и профильных медиа.</p>
         </div>
@@ -924,7 +953,7 @@
           <details class="faq-item">
             <summary>Что если я не смогу прийти или захочу перенести встречу?</summary>
             <div class="faq-body">
-              <p>Бесплатный перенос доступен не позднее чем за 24 часа до начала. При отмене или неявке на очную встречу удерживается фактически понесённый расход на бронь кабинета — <strong>1 500 ₽</strong> (ст. 32 ЗоЗПП). По онлайн-консультациям и онлайн-практикумам возврат оформляется пропорционально по ст. 32 ЗоЗПП согласно условиям <a href="./legal/#offer">публичной оферты</a>.</p>
+              <p>Бесплатный перенос или отмена с полным возвратом доступны не позднее чем за <strong>48 часов</strong> для очных и онлайн-встреч из арендуемого кабинета (и за 24 часа для консультации по переписке). При отмене менее чем за 48 ч. или неявке удерживается документально подтверждённый фактический расход на бронь кабинета по тарифу арендодателя (ориентир — от <strong>1 500 ₽</strong>, ст. 32 ЗоЗПП). Если клиент не предупредил и не пришёл / не подключился в течение <strong>20 минут</strong> от начала оплаченного времени, слот считается предоставленным. Возврат остатка производится <strong>банковским переводом на карту (счёт) оплаты</strong> в срок до 10 календарных дней. По онлайн-практикумам возврат оформляется пропорционально по ст. 32 ЗоЗПП согласно <a href="./legal/#offer">публичной оферте</a>.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -1007,6 +1036,10 @@
         <div class="contacts-box">
           <ul class="direct-links">
             <li>
+              <span class="direct-label">Телефон</span>
+              <a href="tel:+79136338533" data-goal="click_phone">+7 913 633-85-33</a>
+            </li>
+            <li>
               <span class="direct-label">Telegram</span>
               <a href="https://t.me/sazon64" target="_blank" rel="noopener" data-goal="contact_click">@sazon64</a>
             </li>
@@ -1042,16 +1075,16 @@
           <strong style="color:#fff;">Навигация</strong>
           <p style="margin-top:8px;line-height:1.9;">
             <a href="./omsk/">Очно в Омске</a> · <a href="./online/">Онлайн</a> · <a href="./perepiska/">Переписка</a><br />
-            <a href="./courses/">Онлайн-практикумы</a> · <a href="./pdf-spokoinoe-net/">PDF 1 490 ₽</a><br />
-            <a href="./tests/">Тесты саморефлексии</a> · <a href="./blog/">Блог</a><br />
-            <a href="./legal/#offer">Публичная оферта</a><br />
-            <a href="./legal/#privacy">Политика ПДн (152-ФЗ)</a>
+            <a href="./psiholog-pri-razvode/">Развод</a> · <a href="./vygoranie/">Выгорание</a> · <a href="./trevoga/">Тревога</a> · <a href="./krizis-srednego-vozrasta/">Кризис</a><br />
+            <a href="./courses/">Практикумы</a> · <a href="./pdf-spokoinoe-net/">PDF 1 490 ₽</a> · <a href="./tests/">Тесты</a> · <a href="./blog/">Блог</a><br />
+            <a href="./o-psihologe/">О психологе</a> · <a href="./ceny/">Цены</a> · <a href="./otzyvy/">Отзывы</a> · <a href="./kontakty/">Контакты</a><br />
+            <a href="./legal/#offer">Оферта</a> · <a href="./legal/soglasie-pdn/">Согласие ПДн</a> · <a href="./legal/#privacy">Политика ПДн</a>
           </p>
         </div>
         <div>
           <strong style="color:#fff;">Контакты и площадки</strong>
           <p style="margin-top:8px;line-height:1.8;color:#d6c8b8;">
-            <span data-contacts-slot><a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a> · <a href="https://t.me/sazon64" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">MAX</a></span><br />
+            <span data-contacts-slot><a href="tel:+79136338533" data-goal="click_phone">+7 913 633-85-33</a> · <a href="mailto:elenaanatolyevnao@yandex.ru">elenaanatolyevnao@yandex.ru</a> · <a href="https://t.me/sazon64" target="_blank" rel="noopener">Telegram</a> · <a href="https://max.ru/u/f9LHodD0cOKpuFtyerIHIxgz0vl0cS1lcH1gQPmWWJzSRrhzETxFIwKu9Do" target="_blank" rel="noopener">MAX</a></span><br />
             <a href="https://vk.ru/elenaanatolyevnao" target="_blank" rel="noopener">Личный блог ВК</a> · <a href="https://vk.ru/psyholog_ohlopkova" target="_blank" rel="noopener">Группа ВК</a><br />
             <a href="https://www.b17.ru/ohlopkova_elena/" target="_blank" rel="noopener">B17.ru</a> · <a href="https://dzen.ru/psyhologypracticetabu" target="_blank" rel="noopener">Дзен</a>
           </p>

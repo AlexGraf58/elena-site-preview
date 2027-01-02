@@ -7,6 +7,8 @@
   <title>Тест: индекс выгорания и перегрузки календаря</title>
   <meta name="description" content="12 вопросов за 2 минуты (саморефлексия, 16+): уровень запаса сил и главная точка утечки ресурса в вашей неделе." />
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+  <link rel="icon" sizes="120x120" type="image/png" href="../../assets/img/favicon-120.png" />
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Психолог Елена Анатольевна Охлопкова" />
@@ -25,6 +27,15 @@
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web",
         "description": "Инструмент саморефлексии (16+): 12 вопросов для оценки запаса сил и главной точки утечки ресурса. Не является медицинской диагностикой."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Это медицинский диагноз?", "acceptedAnswer": { "@type": "Answer", "text": "Нет. Самоопрос (16+) помогает заметить уровень повседневной перегрузки и не заменяет приём врача." } },
+          { "@type": "Question", "name": "Куда отправляются мои ответы?", "acceptedAnswer": { "@type": "Answer", "text": "Никуда: расчёт выполняется локально в вашем браузере." } },
+          { "@type": "Question", "name": "Как понять высокий балл?", "acceptedAnswer": { "@type": "Answer", "text": "При стойкой усталости и потере сна дольше 2–3 недель важно обратиться к врачу (терапевту, эндокринологу или психиатру)." } },
+          { "@type": "Question", "name": "Обязательно ли подписываться на рассылку?", "acceptedAnswer": { "@type": "Answer", "text": "Нет. Баллы, уровень и главная точка утечки показываются сразу без email." } }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -90,7 +101,21 @@
           <li aria-current="page">Индекс перегрузки и выгорания</li>
         </ol>
         <h1 style="max-width:780px;margin:0 auto 18px;">Индекс перегрузки и выгорания</h1>
-        <div data-test-slug="vygoranie"></div>
+        <div class="test-seo-intro">
+          <p><strong>О тесте:</strong> 12 вопросов по 4 блокам (энергия и тело, раздражение, незакрытые задачи, отсутствие буфера 70–80%) + 1 вопрос безопасности. Занимает около <strong>2 минут</strong>, результат доступен сразу без email.</p>
+          <p><strong>Что показывает результат:</strong> один из 4 уровней запаса сил (от «Есть запас» до «Красной зоны истощения») и главную точку утечки ресурса в вашей неделе.</p>
+          <p class="small muted">Ответы считаются <strong>только в браузере</strong> и не сохраняются на сервере. Возраст <strong>16+</strong>; не диагноз. В острых состояниях — врач и <strong>112</strong>.</p>
+        </div>
+        <div class="ym-hide-content" data-test-slug="vygoranie"></div>
+        <section class="test-faq-wrap" aria-label="Частые вопросы о тесте">
+          <h2>Частые вопросы об индексе перегрузки</h2>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Это медицинский диагноз?</summary><div class="faq-body"><p>Нет. Это немедицинский инструмент саморефлексии (16+), который помогает оценить нагрузку и вовремя остановиться до срыва.</p></div></details>
+            <details class="faq-item"><summary>Куда отправляются мои ответы?</summary><div class="faq-body"><p>Никуда: все расчёты происходят локально в вашем браузере.</p></div></details>
+            <details class="faq-item"><summary>Что делать при высоком балле?</summary><div class="faq-body"><p>Если упадок сил, потеря сна и апатия держатся дольше 2–3 недель подряд, важно сначала обратиться к врачу (терапевту, эндокринологу или психиатру).</p></div></details>
+            <details class="faq-item"><summary>Нужен ли email для результата?</summary><div class="faq-body"><p>Нет. Результат показывается сразу на экране. Контакт можно оставить только по желанию для получения шаблона аудита недели 70–80%.</p></div></details>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -98,7 +123,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-disclaimer" style="margin-top:0;padding-top:0;border-top:none;">
-        <strong>Елена Анатольевна Охлопкова</strong> · психолог · ИНН 550144639700 · 323-ФЗ / 16+. Экстренная помощь: <strong>112</strong> · <a href="../">Все тесты</a> · <a href="../../legal/">Документы</a>
+        <strong>Елена Анатольевна Охлопкова</strong> · психолог · ИНН 550144639700 · <a href="tel:+79136338533" data-goal="click_phone">+7 913 633-85-33</a> · 323-ФЗ / 16+. Экстренная помощь: <strong>112</strong> · <a href="../">Все тесты</a> · <a href="../../legal/soglasie-pdn/">Согласие ПДн</a> · <a href="../../legal/">Документы</a>
       </div>
     </div>
   </footer>

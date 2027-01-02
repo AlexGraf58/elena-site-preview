@@ -202,6 +202,16 @@
           { href: '../../pdf-spokoinoe-net/', label: 'PDF-справочник «Спокойное „нет“» (1 490 ₽)', cls: 'btn btn-secondary btn-sm' },
           { href: '../../perepiska/', label: 'Переписка 2–3 ч. (3 500 ₽)', cls: 'btn btn-sage btn-sm' },
         ],
+        byProfile: {
+          collaboration: [
+            { href: '../../blog/sindrom-udobnogo-cheloveka-kak-govorit-net/', label: 'Читать статью «Как говорить „нет“ без вины»', cls: 'btn btn-primary btn-sm' },
+            { href: '../../pdf-spokoinoe-net/', label: 'PDF-справочник «Спокойное „нет“» (1 490 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+          compromise: [
+            { href: '../../pdf-spokoinoe-net/', label: 'PDF-справочник «Спокойное „нет“» (1 490 ₽)', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/lichnye-granitsy/', label: 'Практикум «Личные границы» (от 3 900 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+        },
       },
       leadmagnetTitle: 'PDF «15 спокойных фраз, как сказать „нет“ без оправданий и чувства вины» (0 ₽)',
       leadmagnetHtml: `
@@ -312,6 +322,20 @@
           { href: '../../online/', label: 'Онлайн-консультация (4 000 ₽)', cls: 'btn btn-secondary btn-sm' },
           { href: '../../omsk/', label: 'Очно в Омске (5 000 ₽)', cls: 'btn btn-sage btn-sm' },
         ],
+        byProfile: {
+          reserve: [
+            { href: '../../blog/vygoranie-pravilo-70-80/', label: 'Читать статью «Правило 70–80%»', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/vygoranie/', label: 'Практикум «Выгорание» (от 3 900 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+          survival: [
+            { href: '../../online/', label: 'Онлайн-консультация (4 000 ₽)', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/vygoranie/', label: 'Практикум «Выгорание» (от 3 900 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+          red_zone: [
+            { href: '../../online/', label: 'Онлайн-консультация (4 000 ₽)', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/vygoranie/', label: 'Практикум «Выгорание» (от 3 900 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+        },
       },
       leadmagnetTitle: 'Шаблон «Аудит недели по правилу 70–80%» (0 ₽)',
       leadmagnetHtml: `
@@ -410,6 +434,16 @@
           { href: '../../perepiska/', label: 'Переписка 2–3 ч. (3 500 ₽)', cls: 'btn btn-secondary btn-sm' },
           { href: '../../online/', label: 'Онлайн-консультация (4 000 ₽)', cls: 'btn btn-sage btn-sm' },
         ],
+        byProfile: {
+          pause_rebuild: [
+            { href: '../../blog/', label: 'Читать статьи в блоге', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/krizis-srednego-vozrasta/', label: 'Практикум «Кризис среднего возраста»', cls: 'btn btn-secondary btn-sm' },
+          ],
+          deep_transition: [
+            { href: '../../perepiska/', label: 'Переписка 2–3 ч. (3 500 ₽)', cls: 'btn btn-primary btn-sm' },
+            { href: '../../online/', label: 'Онлайн-консультация (4 000 ₽)', cls: 'btn btn-secondary btn-sm' },
+          ],
+        },
       },
       leadmagnetTitle: 'PDF «12 вопросов себе, чтобы не наломать дров в кризисе» (0 ₽)',
       leadmagnetHtml: `
@@ -513,6 +547,16 @@
           { href: '../../perepiska/', label: 'Переписка 2–3 ч. (3 500 ₽)', cls: 'btn btn-secondary btn-sm' },
           { href: '../../online/', label: 'Онлайн / пакет 5 встр. −25%', cls: 'btn btn-sage btn-sm' },
         ],
+        byProfile: {
+          new_norm: [
+            { href: '../../blog/', label: 'Читать статьи в блоге', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/razvod/', label: 'Практикум «Пережить развод»', cls: 'btn btn-secondary btn-sm' },
+          ],
+          acute_wave: [
+            { href: '../../perepiska/', label: 'Переписка 2–3 ч. (3 500 ₽)', cls: 'btn btn-primary btn-sm' },
+            { href: '../../courses/razvod/', label: 'Практикум «Пережить развод»', cls: 'btn btn-secondary btn-sm' },
+          ],
+        },
       },
       leadmagnetTitle: 'Чек-лист «Первые 30 дней после расставания» (0 ₽)',
       leadmagnetHtml: `
@@ -542,7 +586,7 @@
 
     function renderIntro() {
       root.innerHTML = `
-        <div class="test-shell">
+        <div class="test-shell ym-hide-content">
           <div class="test-disclaimer">
             Самоопрос для рефлексии · <strong>16+</strong> · Не является медицинской диагностикой и не заменяет консультацию врача. При острых состояниях — <strong>112</strong>.
           </div>
@@ -566,7 +610,7 @@
         const pct = Math.round(((step + 1) / (totalQ + 1)) * 100);
         const current = answers[step];
         root.innerHTML = `
-          <div class="test-shell">
+          <div class="test-shell ym-hide-content">
             <div class="test-progress">
               <span>Вопрос ${step + 1} из ${totalQ} (+ проверка безопасности)</span>
               <span>${pct}%</span>
@@ -620,7 +664,7 @@
 
       if (step === totalQ) {
         root.innerHTML = `
-          <div class="test-shell">
+          <div class="test-shell ym-hide-content">
             <div class="test-progress">
               <span>Финальный шаг · проверка безопасности (16+)</span>
               <span>95%</span>
@@ -665,7 +709,7 @@
           if (safetyAnswer === 'yes') {
             track('test_safety_stop', { test: cfg.slug });
             root.innerHTML = `
-              <div class="test-shell">
+              <div class="test-shell ym-hide-content">
                 ${SAFETY_CARD_HTML}
                 <p style="margin:16px 0 0;"><a class="btn btn-secondary btn-sm" href="../">Ко всем самоопросам</a></p>
               </div>
@@ -697,12 +741,17 @@
         ? `<p style="margin:14px 0 6px;"><strong>${escapeHtml(res.formulasTitle)}</strong></p><ol class="test-formulas">${res.formulas.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ol>`
         : '';
 
-      const bridgeLinksHtml = cfg.bridge.links
-        .map((l) => `<a class="${l.cls}" href="${l.href}">${escapeHtml(l.label)}</a>`)
+      const bridgeList = (cfg.bridge.byProfile && cfg.bridge.byProfile[res.profileId]) || cfg.bridge.links;
+      const bridgeLinksHtml = bridgeList
+        .map((l) => `<a class="${l.cls}" href="${l.href}" data-test-cta="${escapeHtml(res.profileId)}">${escapeHtml(l.label)}</a>`)
         .join('');
 
+      const cleanShareUrl = `${window.location.origin}${window.location.pathname}`;
+      const vkShareUrl = `https://vk.com/share.php?url=${encodeURIComponent(cleanShareUrl)}&title=${encodeURIComponent(cfg.title)}`;
+      const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(cleanShareUrl)}&text=${encodeURIComponent(cfg.title)}`;
+
       root.innerHTML = `
-        <div class="test-shell">
+        <div class="test-shell ym-hide-content">
           <div class="test-disclaimer">
             Инструмент саморефлексии · <strong>16+</strong> · Не является диагнозом и не заменяет консультацию врача. При острых состояниях — <strong>112</strong>.
           </div>
@@ -726,23 +775,23 @@
             <form id="test-lead-form" novalidate>
               <p class="small muted" style="margin:0 0 6px;">Выберите удобный канал доставки:</p>
               <div class="channel-grid">
-                <label class="channel-opt"><input type="radio" name="lm_channel" value="email_ru" checked /> Email РФ (${escapeHtml(integ.emailService || 'Dashamail')})</label>
-                <label class="channel-opt"><input type="radio" name="lm_channel" value="vk_senler" /> VK Senler</label>
-                <label class="channel-opt"><input type="radio" name="lm_channel" value="max_bot" /> MAX-бот</label>
-                <label class="channel-opt"><input type="radio" name="lm_channel" value="tg_bot" /> Telegram-бот</label>
+                <label class="channel-opt"><input class="ym-disable-keys" type="radio" name="lm_channel" value="email_ru" checked /> Email РФ (${escapeHtml(integ.emailService || 'Dashamail')})</label>
+                <label class="channel-opt"><input class="ym-disable-keys" type="radio" name="lm_channel" value="vk_senler" /> VK Senler</label>
+                <label class="channel-opt"><input class="ym-disable-keys" type="radio" name="lm_channel" value="max_bot" /> MAX-бот</label>
+                <label class="channel-opt"><input class="ym-disable-keys" type="radio" name="lm_channel" value="tg_bot" /> Telegram-бот</label>
               </div>
               <div class="field" id="lm-email-wrap">
                 <label for="lm-email">Ваш email (для отправки материала на боевом сайте .ru)</label>
-                <input id="lm-email" type="email" required placeholder="name@example.ru" data-error="err-lm-email" />
+                <input class="ym-disable-keys" id="lm-email" type="email" required placeholder="name@example.ru" data-error="err-lm-email" />
                 <div class="error-msg" id="err-lm-email"><span role="img" aria-label="Ошибка">⚠</span> Укажите корректный email.</div>
               </div>
               <label class="check-row">
-                <input id="lm-pdn" type="checkbox" required data-error="err-lm-pdn" />
-                <span>Даю согласие на обработку персональных данных для отправки выбранного материала (<a href="../../legal/#privacy" target="_blank" rel="noopener">Политика ПДн, 152-ФЗ</a>).</span>
+                <input class="ym-disable-keys" id="lm-pdn" type="checkbox" required data-error="err-lm-pdn" />
+                <span>Даю <a href="../../legal/soglasie-pdn/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для отправки материала (<a href="../../legal/#privacy" target="_blank" rel="noopener">Политика ПДн</a>).</span>
               </label>
               <div class="error-msg" id="err-lm-pdn"><span role="img" aria-label="Ошибка">⚠</span> Необходимо согласие на обработку ПДн.</div>
               <label class="check-row">
-                <input id="lm-news" type="checkbox" />
+                <input class="ym-disable-keys" id="lm-news" type="checkbox" />
                 <span>Отдельно согласен(а) получать полезные материалы и анонсы программ и свободных окон от Елены Анатольевны Охлопковой (отписка в 1 клик).</span>
               </label>
               <button class="btn btn-primary btn-sm" type="submit" style="margin-top:8px;">Показать материал (демо)</button>
@@ -751,12 +800,44 @@
             <div class="leadmagnet-preview" id="lm-preview" hidden>${cfg.leadmagnetHtml}</div>
           </div>
 
+          <div class="test-share-box">
+            <strong class="small">Поделиться тестом (передаётся только ссылка на сам тест, без вашего результата):</strong>
+            <div class="test-share-row">
+              <a class="btn btn-secondary btn-sm" href="${vkShareUrl}" target="_blank" rel="noopener">ВКонтакте</a>
+              <a class="btn btn-secondary btn-sm" href="${tgShareUrl}" target="_blank" rel="noopener">Telegram</a>
+              <button class="btn btn-secondary btn-sm" type="button" id="t-copy-link">Скопировать ссылку</button>
+            </div>
+            <p class="small muted" id="t-copy-status" style="margin:6px 0 0;" hidden>Ссылка на тест скопирована.</p>
+          </div>
+
           <p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px;">
             <button class="btn btn-secondary btn-sm" type="button" id="t-restart-btn">Пройти тест заново</button>
             <a class="btn btn-secondary btn-sm" href="../">Все 4 самоопроса</a>
           </p>
         </div>
       `;
+
+      root.querySelectorAll('[data-test-cta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          track('test_cta', { test: cfg.slug, profile: btn.dataset.testCta });
+        });
+      });
+
+      const copyBtn = root.querySelector('#t-copy-link');
+      const copyStatus = root.querySelector('#t-copy-status');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cleanShareUrl).then(() => {
+              if (copyStatus) copyStatus.hidden = false;
+            }).catch(() => {
+              window.prompt('Скопируйте ссылку на тест:', cleanShareUrl);
+            });
+          } else {
+            window.prompt('Скопируйте ссылку на тест:', cleanShareUrl);
+          }
+        });
+      }
 
       const form = root.querySelector('#test-lead-form');
       const emailWrap = root.querySelector('#lm-email-wrap');
